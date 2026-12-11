@@ -1,0 +1,55 @@
+{
+ "version": "1fbc20485b42",
+ "files": [
+  {
+   "path": "config.json",
+   "bytes": 250,
+   "sha256": "d0e83761bb8f01027badef46316a9d4ea0efc3484426b0010e71a5235b78df12"
+  },
+  {
+   "path": "content/bands.json",
+   "bytes": 16321,
+   "sha256": "0bcdbca4be7868a5ed925b9d2b00e48d884c33265065d8523d69e1c30c2f932e"
+  },
+  {
+   "path": "content/sections.json",
+   "bytes": 22517,
+   "sha256": "05d345e9a9bc583addbfde89a2f5e89c2b337b99e47af5c063a6db922f5ba538"
+  },
+  {
+   "path": "content/sets.json",
+   "bytes": 55475,
+   "sha256": "a896e980f65253b3088cdcaf92a097a22d56bb05f822222c3bdcfa3fe7312ce1"
+  },
+  {
+   "path": "icons/apple-touch-icon.png",
+   "bytes": 1143,
+   "sha256": "a6d281bf5c1eeb867f9ac7b0cba0a2072c41774598d17a1e95737c6a9c520ca4"
+  },
+  {
+   "path": "icons/icon-192.png",
+   "bytes": 1198,
+   "sha256": "cd0c10e44bf3259e9c53c9e9bdd0294fed2f25aa30bb39cf3ca9604cffe699ea"
+  },
+  {
+   "path": "icons/icon-512-maskable.png",
+   "bytes": 2850,
+   "sha256": "8963be53e37eb6f3665ca1f6efc88a3d48cdce577f0a856ad5278f454c9202fa"
+  },
+  {
+   "path": "icons/icon-512.png",
+   "bytes": 3125,
+   "sha256": "27680bbeea00145d9aec8db5e2883698cfa7bacc05f1e4e0c9e6f34ee1cc317c"
+  },
+  {
+   "path": "index.html",
+   "bytes": 130977,
+   "sha256": "db1351a5eb48b7474ba3e14d1d7199fe2f698cce8e71db148e77ace5bb591c3a"
+  },
+  {
+   "path": "manifest.webmanifest",
+   "bytes": 475,
+   "sha256": "6e58de5d4eba8d964cea6d89b6c7b4906d5737ffcce6e805bf7379e55bcae5ba"
+  }
+ ]
+}
