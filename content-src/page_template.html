@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>History HL practice room</title>
+<meta name="theme-color" content="#14213d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DP History">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, exam-hall serious, encouraging.
+   IDEA: an exam paper and source booklet, marked in a teacher's green pen.
+   PICTURE: the term timeline of sections, opening one Friday at a time; inside, the paper itself.
+   COLOUR and TYPE: white paper, near-black ink, marking-pen green accent, slate support; Source Serif 4 for sources and questions, Inter for the interface.
+   LAYOUT: one column up to 1000px; sources as booklet cards; answer boxes under each question. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121514);--paper:light-dark(#f6f7f6,#1b201e);--ink:light-dark(#151817,#e9ecea);--mute:light-dark(#5b6560,#a3ada8);--line:light-dark(#d9dedb,#323a36);--pen:light-dark(#0b7a43,#4cc38a);--penbg:light-dark(#e6f3ec,#173226);--slate:light-dark(#2e5d73,#8fc0d6);--warn:light-dark(#9a3b00,#ffb37a);--lock:light-dark(#eceeed,#222826)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--slate)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{border-bottom:3px solid var(--ink);padding:22px 0 14px}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+h1{font:700 clamp(28px,4.4vw,44px)/1.05 "Source Serif 4",Georgia,serif;margin:0;text-wrap:balance}
+.sub{color:var(--mute);margin:6px 0 0}
+nav.tabs{display:flex;flex-wrap:wrap;gap:6px}
+nav.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--ink);font-weight:500}
+nav.tabs a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.band{padding:28px 0 48px}
+.next{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:center;background:var(--penbg);border-left:6px solid var(--pen);padding:16px 18px;border-radius:4px;margin-bottom:26px}
+.next b{font:700 clamp(26px,4vw,38px)/1 "Source Serif 4",serif;color:var(--pen);grid-row:span 2}
+.group{margin:28px 0 8px;font:600 20px/1.2 "Source Serif 4",serif}
+.timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.timeline li{position:relative;margin:0 0 10px 0;padding-left:20px}
+.timeline li::before{content:"";position:absolute;left:-7px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+.timeline li.open::before{background:var(--pen);border-color:var(--pen)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:inherit;background:var(--bg)}
+a.row:hover{border-color:var(--pen)}
+.row.locked{background:var(--lock);color:var(--mute)}
+.row .w{font-size:13px;color:var(--mute)}
+.row .t{font-weight:600;font-size:16.5px}
+.chip{font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.chip.open{border-color:var(--pen);color:var(--pen)}
+.chip.best{background:var(--pen);color:var(--bg);border-color:var(--pen)}
+.meta{font-size:13px;color:var(--mute)}
+h2{font:700 clamp(24px,3.4vw,34px)/1.1 "Source Serif 4",serif;margin:8px 0 6px;text-wrap:balance}
+h3{font:600 20px/1.25 "Source Serif 4",serif;margin:26px 0 8px}
+.paper{border:1px solid var(--line);border-radius:6px;padding:clamp(16px,3vw,28px);margin:18px 0;background:var(--bg)}
+.iq{font:600 19px/1.4 "Source Serif 4",serif;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:10px 0;margin:6px 0 14px}
+.src{background:var(--paper);border-radius:4px;padding:14px 16px;margin:12px 0}
+.src .lab{font-weight:700;font-family:"Source Serif 4",serif;font-size:18px}
+.src .prov{font-style:italic;font-family:"Source Serif 4",serif;margin:2px 0 10px}
+.src .txt{font-family:"Source Serif 4",serif;font-size:16.5px;line-height:1.6;max-width:70ch}
+.src .cite,.src .gl{font-size:13px;color:var(--mute);margin-top:8px}
+.q{margin:22px 0 0;padding-top:16px;border-top:1px dashed var(--line)}
+.q .qt{font:600 17px/1.45 "Source Serif 4",serif;display:flex;gap:10px;justify-content:space-between}
+.q .qt span.m{white-space:nowrap;color:var(--mute);font-family:Inter,sans-serif;font-size:14px;font-weight:500}
+textarea{width:100%;min-height:200px;font:16px/1.55 "Source Serif 4",serif;padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);resize:vertical;margin-top:8px}
+textarea:focus,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:8px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button:disabled{opacity:.5;cursor:wait}
+details{margin-top:10px}summary{cursor:pointer;color:var(--slate);font-weight:500;min-height:32px}
+table.mb{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+table.mb td{border-top:1px solid var(--line);padding:6px 8px;vertical-align:top}
+table.mb td:first-child{white-space:nowrap;font-weight:600;width:4.5em}
+.fb{margin-top:14px;border:2px solid var(--pen);border-radius:6px;padding:16px;background:var(--penbg)}
+.fb .score{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline}
+.fb .big{font:700 40px/1 "Source Serif 4",serif;color:var(--pen)}
+.fb .grade{font:700 22px/1 "Source Serif 4",serif}
+.fb ol,.fb ul{margin:6px 0 0;padding-left:22px}
+.fb .note{font-size:13px;color:var(--mute);margin-top:10px}
+.err{color:var(--warn);font-size:14px}
+.total{margin-top:20px;padding:14px 16px;border-radius:6px;background:var(--ink);color:var(--bg);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline}
+.total b{font:700 30px/1 "Source Serif 4",serif}
+.ia p,.ia li{max-width:72ch}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}
+.check input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--pen)}
+.quiz{border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:10px 0}
+.quiz .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.quiz .ans{margin-top:8px;font-size:15px}
+select,input[type=datetime-local]{font:16px Inter,sans-serif;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{border-top:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.tbl td.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+.notice{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.next{grid-template-columns:minmax(0,1fr)}.next b{grid-row:auto}.tbl{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.fb{animation:pen .5s ease-out}@keyframes pen{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+.login{max-width:420px}.login input{font:18px Inter,sans-serif;min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:6px;width:100%;box-sizing:border-box;margin:6px 0 10px}
+#net{display:block;margin-top:6px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div><h1>History HL practice room</h1><p class="sub">IB Diploma History HL, first assessment May 2028 · Papers 1, 2 and 3, and the IA</p></div>
+  <nav class="tabs" id="tabs"><a href="#home" data-v="home">Sections</a><a href="#ia" data-v="ia">Internal assessment</a><a href="#account" data-v="account">Online feedback</a></nav><span class="meta" id="net" aria-live="polite"></span>
+</div></header>
+<main class="wrap band" id="main"><p>Loading…</p></main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const SETS = D.sets, SECTIONS = D.sections, B = D.bands, IA = D.ia, SELF = D.self;
+const main = document.getElementById('main');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS = { get(k, d){ try{ const v = localStorage.getItem('dp28:'+k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
+             set(k, v){ try{ localStorage.setItem('dp28:'+k, JSON.stringify(v)); }catch(e){} } };
+let CFG = {}, sample = false, owner = LS.get('preview', false), fbs = LS.get('left', null);
+const overrides = {};  // opening dates come from the published course data; edit them and republish
+const auth = () => LS.get('auth', null);  // { studentId, token } after signing in for online feedback
+const MSG = {
+  no_endpoint: 'Online feedback is not switched on for this class yet. Use Mark it myself.',
+  network: 'No connection. Your answer is saved; ask for feedback again when you are online.',
+  not_signed_in: 'Sign in under Online feedback first.',
+  bad_credentials: 'Student ID or PIN not recognised. Sign in again under Online feedback.',
+  locked: 'Too many wrong PINs. Try again in an hour.',
+  rate_limited: 'You have used your instant feedback for now. Use Mark it myself and try again later.',
+  cooldown: 'Please wait a minute before asking for more feedback.',
+  day_limit: "You have used today's instant feedback. Use Mark it myself, or try again tomorrow.",
+  week_limit: "You have used this week's instant feedback. Use Mark it myself; it resets on Monday.",
+  budget: 'Instant feedback is paused until the 1st of next month. Use Mark it myself.',
+  feedback_off: 'Your teacher has paused instant feedback. Use Mark it myself.',
+  too_short: 'Write at least a short paragraph (25+ words) before asking for feedback.',
+  too_long: 'This answer is much longer than an exam answer. Shorten it and try again.',
+  not_open: 'This section is not open yet.',
+  declined: 'Feedback could not be produced for this answer. Use Mark it myself, or ask your teacher.',
+  feedback_failed: 'Feedback could not be produced this time. Try again in a minute, or use Mark it myself.',
+  busy: 'The feedback service is busy. Try again in a few minutes.',
+  bad_question: 'Instant feedback is not available for this question.',
+  not_set_up: 'Online feedback is not switched on for this class yet. Use Mark it myself.' };
+const explain = c => MSG[c] || `Instant feedback failed (${c}). Use Mark it myself for now.`;
+async function post(action, body){
+  if (!CFG.feedbackEndpoint) throw new Error('no_endpoint');
+  if (!navigator.onLine) throw new Error('network');
+  let r;
+  // text/plain avoids a CORS preflight, which Apps Script cannot answer.
+  try { r = await fetch(CFG.feedbackEndpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, ...body }), redirect: 'follow' }); }
+  catch (e) { throw new Error('network'); }
+  let j; try { j = await r.json(); } catch (e) { throw new Error('bad_reply'); }
+  if (!j || j.ok !== true) throw new Error((j && j.error) || 'rejected');
+  return j;
+}
+const sha256Hex = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('');
+
+// ---------- grades: course task-specific scale (86/74/63/51/38/26 % → 7–2)
+const grade = (m, max) => { const p = 100*m/max; return p>=86?7:p>=74?6:p>=63?5:p>=51?4:p>=38?3:p>=26?2:1; };
+
+// ---------- unlock logic (Almaty/Astana time, UTC+5)
+const unlockOf = s => (s.id in overrides) ? overrides[s.id] : s.unlock;
+const isOpen = s => { const u = unlockOf(s); if (u === 'open') return true; if (!u) return false; return Date.now() >= Date.parse(u); };
+const fmtWhen = iso => { const d = new Date(Date.parse(iso) + 5*3600e3);
+  const wd = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getUTCDay()], mo = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()];
+  return `${wd} ${d.getUTCDate()} ${mo} ${d.getUTCFullYear()}, ${String(d.getUTCHours()).padStart(2,'0')}:${String(d.getUTCMinutes()).padStart(2,'0')} Astana time`; };
+
+// ---------- local history of feedback (also mirrored to the database when signed in)
+const hist = () => LS.get('hist', {});
+const keyOf = (sid, ti, q) => `${sid}|${ti}|${q}`;
+function bestFor(sid){ const h = hist(); let best = null;
+  for (const k in h) if (k.startsWith(sid+'|')) { const g = h[k].grade; if (best == null || g > best) best = g; } return best; }
+
+// ---------- views
+function route(){
+  const v = (location.hash || '#home').slice(1);
+  document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.v === v || (v.startsWith('s-') && a.dataset.v === 'home')));
+  if (v === 'ia') return renderIA();
+  if (v === 'teacher' || v === 'account') return renderAccount();
+  if (v.startsWith('s-')) return renderSection(v.slice(2));
+  renderHome();
+}
+function renderHome(){
+  const upcoming = SECTIONS.filter(s => !isOpen(s) && unlockOf(s) && unlockOf(s) !== 'open').sort((a,b) => Date.parse(unlockOf(a)) - Date.parse(unlockOf(b)))[0];
+  let html = upcoming ? `<div class="next"><b>Next</b><div><strong>${esc(upcoming.weeks)}</strong>: ${esc(upcoming.title)}</div><div class="meta">Opens ${esc(fmtWhen(unlockOf(upcoming)))}, the Friday before that week, so you can practise at the weekend.</div></div>` : '';
+  html += `<p class="meta">Everything we covered up to the end of December is open. Each later section opens on the Friday before its week. Every task is in the 2028 exam format; mark your answer against the IB markbands to see your marks and an expected grade.${owner ? ' <strong>Teacher preview is on: every section is open on this device.</strong>' : ''}</p>`;
+  let g = '';
+  for (const s of SECTIONS) {
+    if (s.group !== g) { if (g) html += '</ul>'; g = s.group; html += `<h3 class="group">${esc(g)}</h3><ul class="timeline">`; }
+    const open = isOpen(s), u = unlockOf(s), best = bestFor(s.id);
+    const status = open ? (best ? `<span class="chip best">Best grade ${best}</span>` : `<span class="chip open">Open</span>`) : `<span class="chip">${u ? 'Opens ' + esc(fmtWhen(u)) : 'Dates to be set'}</span>`;
+    const inner = `<div><div class="w">${esc(s.weeks)} · ${esc(s.codes)}</div><div class="t">${esc(s.title)}</div><div class="meta">${esc(s.assessment)} · ${s.tasks.map(t => esc(taskName(t))).join(' · ')}</div></div>${status}`;
+    html += `<li class="${open ? 'open' : ''}">` + ((open || owner) ? `<a class="row" href="#s-${esc(s.id)}">${inner}</a>` : `<div class="row locked">${inner}</div>`) + '</li>';
+  }
+  main.innerHTML = html + '</ul>' + notice();
+}
+const taskName = t => t.type === 'p1' ? 'Paper 1 (Q1–Q3)' : t.type === 'p2a' ? 'Paper 2 Section A' : t.type === 'p2b' ? 'Paper 2 Section B (a)+(b)' : t.type === 'p3' ? 'Paper 3 essay' : 'IA tasks';
+const notice = () => `<p class="notice">Instant feedback is produced by an AI system that marks against the IB markbands; it is not your teacher. Practice marks (instant feedback or self-marking) are indicative only; your teacher's marking is final. Expected grades use our course scale (86/74/63/51/38/26 % for grades 7 to 2). Sources are unaltered extracts; omissions are marked with an ellipsis (…).</p>`;
+
+function bandTable(k){ return `<details><summary>Markband${B[k].name ? ': ' + esc(B[k].name) : ''}</summary><table class="mb">${B[k].rows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table></details>`; }
+function qBlock(sid, ti, q, label, text, marks, bandKey, mins){
+  const k = keyOf(sid, ti, q), draft = LS.get('draft:'+k, ''), h = hist()[k];
+  return `<div class="q" data-k="${esc(k)}" data-band="${bandKey}"><div class="qt"><div>${label ? esc(label) + ' ' : ''}${esc(text)}</div><span class="m">[${marks}] · about ${mins} min</span></div>
+  ${bandTable(bandKey)}
+  <textarea aria-label="Your answer" data-k="${esc(k)}" placeholder="Write your answer here. It saves on this device as you type.">${esc(draft)}</textarea>
+  <div class="bar"><button data-go="${esc(k)}" ${sample ? '' : 'hidden'}>Get feedback</button><button class="${sample ? 'ghost' : ''}" data-self="${esc(k)}">Mark it myself</button><span class="meta" data-wc="${esc(k)}">${wc(draft)} words</span><span class="meta" data-left>${leftText()}</span><span class="err" data-er="${esc(k)}"></span></div>
+  <div data-fb="${esc(k)}">${h ? fbHTML(h) : ''}</div></div>`;
+}
+const wc = s => (String(s).trim().match(/\S+/g) || []).length;
+const leftText = () => !CFG.feedbackEndpoint ? '' : !auth() ? 'Sign in under Online feedback to get instant feedback.' : fbs ? `Instant feedback left: ${fbs.today} today, ${fbs.week} this week` : '';
+
+function renderSection(id){
+  const s = SECTIONS.find(x => x.id === id);
+  if (!s) { location.hash = '#home'; return; }
+  if (!isOpen(s) && !owner) { main.innerHTML = `<h2>${esc(s.title)}</h2><p>This section opens ${unlockOf(s) ? esc(fmtWhen(unlockOf(s))) : 'when your teacher sets the dates'}.</p><p><a href="#home">Back to sections</a></p>`; return; }
+  let html = `<p><a href="#home">← All sections</a></p><div class="meta">${esc(s.weeks)} · ${esc(s.codes)} · ${esc(s.assessment)}</div><h2>${esc(s.title)}</h2>`;
+  s.tasks.forEach((t, ti) => {
+    if (t.type === 'p1') {
+      const st = SETS[t.set];
+      html += `<section class="paper"><div class="meta">Paper 1 · Focused study 4: Conflict and displacement · 1 hour 15 minutes · 24 marks</div><h3>${esc(st.title)}</h3>
+      <div class="meta">Inquiry question</div><div class="iq">${esc(st.iq)}</div>
+      ${st.sources.map(x => `<div class="src"><div class="lab">Source ${esc(x.label)}</div><div class="prov">${esc(x.provenance)}</div><div class="txt">${x.parts.map(esc).join(' … ')}</div>${x.glossary.length ? `<div class="gl">${x.glossary.map(esc).join(' ')}</div>` : ''}<div class="cite">${esc(x.citation)}</div></div>`).join('')}
+      ${qBlock(s.id, ti, 'q1', '1.', B.p1q1.q, 6, 'p1q1', 19)}
+      ${qBlock(s.id, ti, 'q2', '2.', B.p1q2.q, 6, 'p1q2', 19)}
+      ${qBlock(s.id, ti, 'q3', '3.', B.p1q3.q, 12, 'p1q3', 37)}
+      <div data-total="${esc(s.id)}|${ti}"></div></section>`;
+    } else if (t.type === 'p2a') {
+      html += `<section class="paper"><div class="meta">Paper 2 · Section A · historical concepts · 6 marks</div>${qBlock(s.id, ti, 'a', '', t.q, 6, 'p2a', 25)}</section>`;
+    } else if (t.type === 'p2b') {
+      html += `<section class="paper"><div class="meta">Paper 2 · Section B · Thematic study 1: Conflict · answer both parts · 19 marks</div>
+      ${qBlock(s.id, ti, 'ba', '(a)', t.a, 4, 'p2ba', 17)}${qBlock(s.id, ti, 'bb', '(b)', t.b, 15, 'p2bb', 63)}</section>`;
+    } else if (t.type === 'p3') {
+      html += `<section class="paper"><div class="meta">${esc(t.paper)} · essay · 15 marks</div>${qBlock(s.id, ti, 'e', '', t.q, 15, 'p3', 60)}</section>`;
+    } else if (t.type === 'ia') {
+      html += `<section class="paper"><h3>IA tasks for this week</h3><p>Work through the <a href="#ia">Internal assessment</a> section: the self-check questions, then get feedback on a practice Section 1 or Section 2.</p></section>`;
+    }
+  });
+  main.innerHTML = html + notice();
+  s.tasks.forEach((t, ti) => { if (t.type === 'p1') paintTotal(s.id, ti); });
+}
+function paintTotal(sid, ti){
+  const el = main.querySelector(`[data-total="${CSS.escape(sid+'|'+ti)}"]`); if (!el) return;
+  const h = hist(), parts = ['q1','q2','q3'].map(q => h[keyOf(sid, ti, q)]);
+  const done = parts.filter(Boolean); if (!done.length) { el.innerHTML = ''; return; }
+  const m = done.reduce((a, x) => a + x.mark, 0), max = done.reduce((a, x) => a + x.max, 0);
+  el.innerHTML = `<div class="total"><span>${done.length === 3 ? 'Paper 1 total' : 'Paper 1 so far (' + done.length + ' of 3 questions)'}</span><b>${m}/${max}</b><span>Expected grade <b>${grade(m, max)}</b></span></div>`;
+}
+function fbHTML(h){
+  if (h.self) return `<div class="fb"><div class="score"><span class="big">${h.mark}/${h.max}</span><span>Markband ${esc(h.band)} (self-marked)</span><span class="grade">Expected grade ${h.grade}</span></div><div class="note">Self-marked ${esc(new Date(h.at).toLocaleString())}. Show your teacher if you are unsure about the band.</div></div>`;
+  return `<div class="fb"><div class="score"><span class="big">${h.mark}/${h.max}</span><span>Markband ${esc(h.band)}${h.position ? ', ' + esc(h.position) : ''}</span><span class="grade">Expected grade ${h.grade}</span></div>
+  ${h.summary ? `<p>${esc(h.summary)}</p>` : ''}
+  ${h.strengths && h.strengths.length ? `<strong>What works</strong><ul>${h.strengths.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+  ${h.improve && h.improve.length ? `<strong>How to improve</strong><ol>${h.improve.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
+  ${h.key && h.key.length ? `<details><summary>Indicative content for this question</summary><ul>${h.key.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>` : ''}
+  <div class="note">Instant practice feedback from an AI marking system, not your teacher, ${esc(new Date(h.at).toLocaleString())}. Indicative only; your teacher's marking is final.</div></div>`;
+}
+
+// ---------- self-marking (works without sign-in)
+function keyFor(k, bandKey){ const [sid, ti, q] = k.split('|'); const s = SECTIONS.find(x => x.id === sid); const t = s ? s.tasks[+ti] : null;
+  return t && t.type === 'p1' ? (SETS[t.set].key[q] || []) : []; }
+function selfPanel(k, bandKey){
+  const b = B[bandKey], key = keyFor(k, bandKey), guide = SELF[bandKey] || [];
+  return `<div class="fb"><strong>Mark your answer</strong><p class="meta">Read your answer against each step, then choose the band that fits best. Be honest: this is for you.</p>
+  ${guide.length ? `<strong>Check your answer</strong>${guide.map(g => `<label class="check"><input type="checkbox"><span>${esc(g)}</span></label>`).join('')}` : ''}
+  ${key.length ? `<details><summary>Indicative content: points a strong answer could use (open after you have written)</summary><ul>${key.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>` : ''}
+  <table class="mb">${b.rows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>
+  <div class="bar"><label>My mark <select data-sm="${esc(k)}">${Array.from({length: b.max + 1}, (_, i) => `<option ${i === Math.round(b.max / 2) ? 'selected' : ''}>${i}</option>`).join('')}</select> / ${b.max}</label><button data-smsave="${esc(k)}" data-band="${bandKey}">Save my mark</button></div></div>`;
+}
+function bandLabel(bandKey, m){ for (const r of B[bandKey].rows) { const [a, z] = r[0].split('–').map(Number); if (m >= a && m <= (z ?? a)) return r[0]; } return ''; }
+
+// ---------- feedback request (the class's Apps Script builds the marking request from the published content)
+async function feedback(k, bandKey){
+  const ta = main.querySelector(`textarea[data-k="${CSS.escape(k)}"]`), er = main.querySelector(`[data-er="${CSS.escape(k)}"]`), btn = main.querySelector(`[data-go="${CSS.escape(k)}"]`);
+  const ans = ta.value.trim(); er.textContent = '';
+  if (wc(ans) < 25) { er.textContent = MSG.too_short; return; }
+  const a = auth(); if (!a) { er.textContent = MSG.not_signed_in; return; }
+  btn.disabled = true; btn.textContent = 'Marking…';
+  try {
+    const r = await post('feedback', { studentId: a.studentId, token: a.token, payload: { k, text: ans } });
+    const f = r.feedback, max = B[bandKey].max, mark = Math.max(0, Math.min(max, Math.round(Number(f.mark) || 0)));
+    const h = { mark, max, band: String(f.band || ''), position: String(f.position || ''), summary: String(f.summary || ''),
+      strengths: (f.strengths || []).map(String).slice(0, 3), improve: (f.improve || []).map(String).slice(0, 3),
+      grade: grade(mark, max), key: keyFor(k, bandKey), at: Date.now() };
+    const all = hist(); all[k] = h; LS.set('hist', all);
+    if (r.left) { fbs = r.left; LS.set('left', fbs); document.querySelectorAll('[data-left]').forEach(el => el.textContent = leftText()); }
+    main.querySelector(`[data-fb="${CSS.escape(k)}"]`).innerHTML = fbHTML(h);
+    const [sid, ti] = k.split('|'); paintTotal(sid, +ti);
+  } catch (e) {
+    const c = e.message; er.textContent = explain(c);
+    if (c === 'bad_credentials') LS.set('auth', null);
+  } finally { btn.disabled = false; btn.textContent = 'Get feedback'; }
+}
+async function save(k, h, answer){ /* progress stays on this device */ }
+
+// ---------- IA
+function renderIA(){
+  let html = `<h2>The historical investigation (IA)</h2><div class="ia">${IA.intro}</div>
+  <h3>The three sections and how they are marked</h3><div class="scroll"><table class="tbl"><thead><tr><th>Section</th><th class="n">Suggested words</th><th>Criterion</th><th class="n">Marks</th></tr></thead><tbody>
+  <tr><td>1. Historical inquiry question</td><td class="n">400</td><td>A</td><td class="n">6</td></tr><tr><td>2. Sources and perspectives</td><td class="n">400</td><td>B</td><td class="n">6</td></tr><tr><td>3. Synthesis and evaluation</td><td class="n">1,400</td><td>C</td><td class="n">12</td></tr><tr><td><strong>Total</strong></td><td class="n"><strong>2,200 (maximum)</strong></td><td></td><td class="n"><strong>24</strong></td></tr></tbody></table></div>
+  ${bandTable('iaA')}${bandTable('iaB')}${bandTable('iaC')}
+  <div class="ia">${IA.how}</div>
+  <h3>Spot the strong inquiry question</h3>${IA.quiz.map((z, i) => `<div class="quiz"><div>${esc(z.q)}</div><div class="opts"><button class="ghost" data-qz="${i}" data-a="1">Strong enough</button><button class="ghost" data-qz="${i}" data-a="0">Needs work</button></div><div class="ans" id="qa${i}"></div></div>`).join('')}
+  <h3>Self-check before you hand in a draft</h3>${IA.checks.map((c, i) => `<label class="check"><input type="checkbox" data-ck="${i}" ${LS.get('ck', {})[i] ? 'checked' : ''}><span>${esc(c)}</span></label>`).join('')}
+  <h3>Get feedback on a practice section</h3><p>Paste a practice section (for example from the practice proposal on a throwaway topic). Feedback uses the IA criteria. Do not paste your final IA here unless your teacher asks you to.</p>
+  <div class="bar"><select id="iaSel" aria-label="Section"><option value="iaA">Section 1: Historical inquiry question (Criterion A)</option><option value="iaB">Section 2: Sources and perspectives (Criterion B)</option><option value="iaC">Section 3: Synthesis and evaluation (Criterion C)</option></select></div>
+  <div id="iaBox"></div></div>`;
+  main.innerHTML = html + notice(); paintIABox();
+}
+function paintIABox(){
+  const v = document.getElementById('iaSel').value, maxes = { iaA: 6, iaB: 6, iaC: 12 };
+  document.getElementById('iaBox').innerHTML = qBlock('ia', 0, v, '', B[v].name, maxes[v], v, v === 'iaC' ? 90 : 40);
+}
+
+// ---------- online feedback sign-in and teacher preview
+function renderAccount(){
+  const a = auth();
+  let html = `<div class="login"><h2>Online feedback</h2>`;
+  if (!CFG.feedbackEndpoint) html += `<p>Online feedback is not switched on for this class yet. Every task can still be self-marked with <strong>Mark it myself</strong>, and the app works offline.</p>`;
+  else if (a) html += `<p>Signed in as <strong>${esc(a.studentId)}</strong>. Press <strong>Get feedback</strong> under any answer when you are online.</p>${fbs ? `<p class="meta">${esc(leftText())}</p>` : ''}<button class="ghost" id="soBtn">Sign out</button>`;
+  else html += `<p>Sign in with the student ID and PIN from your teacher to get instant feedback on your answers when you are online.</p>
+    <form id="lf"><label for="sid">Student ID</label><input id="sid" autocomplete="username" autocapitalize="characters" placeholder="S01" maxlength="4">
+    <label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8">
+    <button type="submit">Sign in</button> <span class="err" id="lerr"></span></form>`;
+  html += `<p class="meta">Instant feedback is produced by an AI system, not by your teacher. Your answer is sent for marking with your student ID only (no name) and is not stored. Your answers and marks stay on this device.</p>
+  <h3>Teacher preview</h3>${owner ? `<p>Teacher preview is on: every section is open on this device.</p><button class="ghost" id="pvOff">Turn off preview</button>` :
+    `<form id="tf"><label for="tpin">Teacher PIN</label><input id="tpin" type="password" inputmode="numeric" autocomplete="off"><button type="submit">Open every section</button> <span class="err" id="terr"></span></form>`}</div>`;
+  main.innerHTML = html;
+  const lf = document.getElementById('lf');
+  if (lf) lf.onsubmit = async ev => { ev.preventDefault(); const e = document.getElementById('lerr'); e.textContent = '';
+    try { const j = await post('login', { studentId: document.getElementById('sid').value.trim().toUpperCase(), pin: document.getElementById('pin').value.trim() });
+      LS.set('auth', { studentId: j.studentId, token: j.token }); if (j.left) { fbs = j.left; LS.set('left', fbs); } renderAccount(); } catch (err) { e.textContent = explain(err.message); } };
+  const so = document.getElementById('soBtn'); if (so) so.onclick = () => { LS.set('auth', null); renderAccount(); };
+  const tf = document.getElementById('tf');
+  if (tf) tf.onsubmit = async ev => { ev.preventDefault();
+    const h = await sha256Hex(`${CFG.teacherPinSalt}|${document.getElementById('tpin').value.trim()}`);
+    if (h !== CFG.teacherPinHash) { document.getElementById('terr').textContent = 'Wrong PIN.'; return; }
+    owner = true; LS.set('preview', true); renderAccount(); };
+  const po = document.getElementById('pvOff'); if (po) po.onclick = () => { owner = false; LS.set('preview', false); renderAccount(); };
+}
+function renderTeacher(){ renderAccount(); }
+
+// ---------- events
+main.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.k; if (k) { LS.set('draft:'+k, e.target.value); const w = main.querySelector(`[data-wc="${CSS.escape(k)}"]`); if (w) w.textContent = wc(e.target.value) + ' words'; } });
+main.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.self) { const q = b.closest('.q'); main.querySelector(`[data-fb="${CSS.escape(b.dataset.self)}"]`).innerHTML = selfPanel(b.dataset.self, q.dataset.band); }
+  if (b.dataset.smsave) { const k = b.dataset.smsave, bk = b.dataset.band, m = +main.querySelector(`select[data-sm="${CSS.escape(k)}"]`).value, max = B[bk].max;
+    const h = { self: true, mark: m, max, band: bandLabel(bk, m), grade: grade(m, max), at: Date.now() }; const all = hist(); all[k] = h; LS.set('hist', all);
+    main.querySelector(`[data-fb="${CSS.escape(k)}"]`).innerHTML = fbHTML(h); const [sid, ti] = k.split('|'); paintTotal(sid, +ti); save(k, h, (main.querySelector(`textarea[data-k="${CSS.escape(k)}"]`) || {}).value || ''); }
+  if (b.dataset.go) { const q = b.closest('.q'); feedback(b.dataset.go, q.dataset.band); }
+  if (b.dataset.qz) { const z = IA.quiz[+b.dataset.qz], ok = (b.dataset.a === '1') === z.strong; document.getElementById('qa' + b.dataset.qz).textContent = (ok ? 'Yes. ' : 'Not quite. ') + z.why; }
+});
+main.addEventListener('change', e => {
+  if (e.target.id === 'iaSel') paintIABox();
+  if (e.target.dataset.ck != null) { const c = LS.get('ck', {}); c[e.target.dataset.ck] = e.target.checked; LS.set('ck', c); }
+});
+window.addEventListener('hashchange', route);
+route();
+
+// ---------- start-up
+function net(){ const p = document.getElementById('net'); if (p) p.textContent = navigator.onLine ? '' : 'Offline: everything except instant feedback still works'; }
+addEventListener('online', net); addEventListener('offline', net); net();
+(async () => {
+  try { const r = await fetch('config.json', { cache: 'no-cache' }); CFG = await r.json(); } catch (e) { CFG = LS.get('cfg', {}); }
+  LS.set('cfg', CFG);
+  sample = !!CFG.feedbackEndpoint;
+  if (!sample) document.querySelectorAll('[data-go]').forEach(el => el.hidden = true);
+  route();
+  if ('serviceWorker' in navigator) {
+    try { const reg = await navigator.serviceWorker.register('sw.js');
+      reg.addEventListener('updatefound', () => { const w = reg.installing; if (w) w.addEventListener('statechange', () => {
+        if (w.state === 'installed' && navigator.serviceWorker.controller) { const n = document.createElement('p'); n.className = 'notice'; n.textContent = 'New sections or fixes are ready. Close and reopen the app to load them.'; main.prepend(n); } }); });
+      setInterval(() => reg.update().catch(() => {}), 3600e3);
+    } catch (e) {}
+  }
+})();
+}
+</script>
+</body>
+</html>

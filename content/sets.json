@@ -1,0 +1,466 @@
+{
+ "fs4a_conditions": {
+  "title": "Germans displaced from eastern Europe, 1945",
+  "iq": "What were the conditions that led to the displacement of Germans from eastern Europe in 1945?",
+  "sources": [
+   {
+    "label": "A",
+    "provenance": "A letter to the US Ambassador in London (Winant) from three London representatives of the Sudeten German Social Democratic Party, who describe themselves as freely elected members of the pre-war Czechoslovak parliament, 7 June 1945.",
+    "citation": "Foreign Relations of the United States (FRUS), 1945, vol. II, doc. 587 (State Department file 740.00119 EAC/6–2045).",
+    "parts": [
+     "We take the liberty of drawing your attention to the disturbing reports from Czechoslovakia on the wholesale expropriation and expulsion of four million minority citizens of German and Hungarian stock. Recent announcements of the Prague Government have made it unmistakably clear that the racial minorities of Czechoslovakia, one third of the total pre-Munich population, are now being subjected to an administrative and military campaign of indiscriminate retribution.",
+     "The fate of millions of members of the national minorities is being settled by a fait accompli. They are being treated worse than war criminals, who are not denied the benefit of hearing and fair trial. Retribution is being meted out to guilty and innocent alike.",
+     "While we ourselves are deprived of our constitutional rights as members of Parliament by the present Czechoslovak Government we feel impelled to request some measure of inter-allied protection for the minority populations of Czechoslovakia."
+    ],
+    "glossary": []
+   },
+   {
+    "label": "B",
+    "provenance": "A telegram from the US Ambassador in Czechoslovakia (Steinhardt) to the US Secretary of State, Prague, 20 September 1945, reporting what the Czechoslovak authorities told the embassy.",
+    "citation": "FRUS, 1945, vol. II, doc. 615 (telegram 368, file 840.4016/9–2045).",
+    "parts": [
+     "There are two groups of Germans they desire to expel from Czechoslovakia, (a) Approximately 1,000,000 German refugees who entered Czechoslovakia in flight before advancing Soviet armies and who constitute a continuing burden on the limited food supplies of a country with a population of 14,000,000. Of this million it is estimated only 200,000 or 300,000 have been repatriated to Germany. The Czech authorities state that it has not been possible to repatriate the balance due to the failure thus far of American, British and Soviet authorities to cooperate, (b) Approximately 2,500,000 Sudeten Germans who were residents of Czechoslovakia before outbreak of war or since then. Of these 2,500,000 Czech authorities state that not more than 200,000 have left Czechoslovakia voluntarily or been expelled. Adding to this 200,000 approximately 800,000 who will be permitted to remain because of their loyalty to Czechoslovakia state approximately 1,500,000 are to be expelled under Potsdam Agreement.",
+     "As large number of Czechs and Slovaks have returned to Czechoslovakia who are without houses or means of earning a livelihood Czech authorities are insistent that Potsdam Agreement be implemented as soon as possible. They take the position that they reluctantly agreed to suspend expulsions pending arrangements for an “orderly and humane” procedure but cannot agree to further delay.",
+     "They also point out that a large Russian army continues to consume Czechoslovakia’s limited food supply, that they have had to appeal to UNRRA for assistance and that food shipped into Czechoslovakia requires longer transportation than if the supplies are made available in Germany to Germans expelled from Czechoslovakia."
+    ],
+    "glossary": [
+     "Potsdam Agreement: the agreement of the USA, UK and USSR at the Potsdam Conference (summer 1945)."
+    ]
+   },
+   {
+    "label": "C",
+    "provenance": "A despatch from the United States Political Adviser for Germany (Murphy) to the US Secretary of State, Berlin, 23 November 1945, sending the Allied plan for transferring German populations into occupied Germany.",
+    "citation": "FRUS, 1945, vol. II, doc. 647 (despatch 1368, file 840.4016/11–2345).",
+    "parts": [
+     "The second phase of the resettlement of German populations—that of repatriating those from beyond the bounds of occupied Germany—is undertaken in the program which is transmitted with this despatch. It will be noted that in this plan arrangements are made for the transfer of approximately 6,650,000 persons, of whom 3,500,000 will come from Poland, 2,500,000 from Czechoslovakia, 500,000 from Hungary, and 150,000 from Austria. The Polish areas included in these calculations contains those eastern regions of Germany which are now under Polish administration. It is estimated that the population of this latter area in 1939 was slightly more than 8,500,000. While exact data are not available, it is believed that approximately 5,000,000 of the 1939 figure have already abandoned this area. It is known, for example, that in August and September 1945 approximately 500,000 German refugees per month came into Berlin alone, purely on a transient basis before being sent further westward and practically all of these persons came from the east. The rate recently has been somewhat reduced but nonetheless great. According to statistics secured from the Department for Expelled and Returning Persons (Abteilung Ausgewiesene und Heimkehrer, Hauptamt für Sozialwesen) Magistrat of the City of Berlin, there arrived in Berlin in the period September 20–26, 1945, inclusive, 42,842 German refugees of whom 20 per cent came from East Prussia, 19 per cent from West Prussia, 18 per cent from Neumark, 17 per cent from Silesia, 14 per cent from Pomerania, 5 per cent from Warthegau, 1 per cent from Czechoslovakia and the remaining 6 per cent from various places in Germany."
+    ],
+    "glossary": [
+     "Reichsdeutsche and Volksdeutsche (used earlier in the document): German citizens, and ethnic Germans living outside Germany."
+    ]
+   }
+  ],
+  "key": {
+   "q1": [
+    "A: 'wholesale expropriation and expulsion' of German and Hungarian minorities; an 'administrative and military campaign of indiscriminate retribution' → state policy of retribution by the new Czechoslovak government as a condition.",
+    "A: 'retribution ... to guilty and innocent alike', even loyalist anti-Nazi Social Democrats; no minority protection in Allied 'transitory measures' → persecution and fear of reprisals, plus an Allied failure to protect.",
+    "B: about 1,000,000 Germans who had fled 'before advancing Soviet armies' → combat operations and Allied (Soviet) victory as a condition.",
+    "B: 2,500,000 Sudeten Germans, about 1,500,000 'to be expelled under Potsdam Agreement' → Allied agreement gave legal cover; expulsion was official policy.",
+    "B: returning Czechs and Slovaks 'without houses or means of earning a livelihood'; food burden, Russian army consuming food → economic factors (housing, food) drove the demand to expel quickly.",
+    "Connection: A presents expulsion as retribution; B presents it as an administrative and economic necessity under Potsdam. Both agree the Czechoslovak state drove it."
+   ],
+   "q2": [
+    "Author: Murphy, US Political Adviser in Berlin, reporting an Allied Control Authority plan → an official, planning view focused on numbers and logistics, useful for scale (6,650,000 to be transferred; about 5,000,000 already gone from the Polish-administered areas).",
+    "Purpose: to inform Washington of the transfer programme and its burden on the zones → emphasises orderly administration and capacity, not the experience or causes of flight.",
+    "Access: figures come from the Berlin city office for expelled persons and Allied estimates ('exact data are not available') → useful for approximate scale and origins (East Prussia, Silesia etc.), limited in precision.",
+    "Date and place: November 1945, Berlin, after the Potsdam decision and before the main organised transfers → shows that much flight had happened before the plan (500,000 a month into Berlin in Aug–Sept), so it helps separate wartime flight from planned expulsion.",
+    "Limit: says nothing about why individuals left (fear, violence, retribution) — the condition A stresses; it is from the Allied side that agreed the transfers."
+   ],
+   "q3": [
+    "A: perspective of exiled anti-Nazi Sudeten German politicians → displacement as indiscriminate ethnic retribution by Prague, enabled by Allied neglect; seeking Allied protection (purpose shapes tone).",
+    "B: Czechoslovak government perspective, relayed by the US ambassador → expulsion as lawful (Potsdam), necessary for housing, food and political stability; frustration with Allied delay.",
+    "C: Allied occupation administration perspective → displacement as a population-transfer problem of numbers and zones; also shows flight from the east before any plan.",
+    "Similarity: B and C both treat the transfers as an agreed Allied policy; A and B agree the Czechoslovak state was the driving force.",
+    "Difference: A stresses persecution and injustice; B stresses economic and political necessity; C stresses scale and logistics.",
+    "Together they show several conditions: Soviet military advance, Allied agreement at Potsdam, retribution/persecution, and economic pressures; none gives the voice of the expelled individuals themselves."
+   ]
+  }
+ },
+ "fs4a_response": {
+  "title": "The Allies and displaced persons in Germany, 1945",
+  "iq": "What shaped the Allied response to displaced persons in Germany in 1945?",
+  "sources": [
+   {
+    "label": "A",
+    "provenance": "A memorandum by the Soviet delegation to the Council of Foreign Ministers, London, 13 September 1945.",
+    "citation": "FRUS, 1945, vol. II, doc. 68 (C.F.M.(45) 10; Council of Foreign Ministers Files, Lot M–88).",
+    "parts": [
+     "Furthermore, the Soviet Government consider it necessary to draw attention to the following. There are under the control of the British and American authorities a considerable number of Soviet nationals from the Latvian, Lithuanian and Estonian Soviet Socialist Republics and also from the Western provinces of the Ukraine and Byelorussia. The repatriation of these Soviet nationals has been hampered by a number of difficulties, primarily by the obstacles encountered by the Soviet repatriation delegates in visiting these camps. The Soviet Government would point out that the persons kept in these camps are Soviet nationals to whom the Anglo-Soviet and American-Soviet Repatriation Agreements of 11th February are fully applicable. Quite apart from this, however, the Soviet Government insist on the right of Soviet repatriation delegates to be given unhindered access to these camps in order to clear up with the above-mentioned persons the various points connected with their repatriation.",
+     "4. The anti-Soviet activities conducted in certain camps by White emigres and other persons who have collaborated with the Nazis during the war should be stopped. In particular no toleration should be given to the activities in some camps or groups of Fascists aimed at forcing Soviet nationals to refuse to return home by intimidation and threats of the punishments alleged to be awaiting them on their return to the Soviet Union.”"
+    ],
+    "glossary": []
+   },
+   {
+    "label": "B",
+    "provenance": "An aide-mémoire from the British Chargé d'Affaires in Washington (Balfour) to the US Acting Secretary of State, Washington, 4 August 1945, on Polish displaced persons in Germany.",
+    "citation": "FRUS, 1945, vol. II, doc. 543 (file 800.4016 DP/8–445).",
+    "parts": [
+     "His Majesty’s Government have so far been at pains to ensure that no Poles, whether displaced persons, members of the Polish Armed Forces or refugees in British territory, should be asked straightaway to make a final decision whether or not to return to Poland since it is hoped that, by waiting, the number of those who choose to return will tend to increase. His Majesty’s Government understand, however, that while instructions were issued by SHAEF for Poles to be registered for repatriation, no repatriation of Poles from Germany has in fact taken place except from the United States zone, and that of the ten to fifteen thousand Poles so repatriated a number have already made their way back from Poland.",
+     "In this connexion it seems important from the political standpoint, both for the future of Poland and for His Majesty’s Government and United States Government, that displaced persons and prisoners-of-war who return should carry with them favourable recollections of their treatment by British and United States authorities.",
+     "that the two Governments should resist all attempts to discuss this subject in the Allied Control Commission where it would be the subject of Soviet intervention. The Soviet Government would at once demand that all displaced persons refusing to return home should be excluded from the services provided by U.N.R.R.A."
+    ],
+    "glossary": [
+     "Polish Provisional Government: the new government in Warsaw recognised by the USA and UK in July 1945.",
+     "U.N.R.R.A.: United Nations Relief and Rehabilitation Administration."
+    ]
+   },
+   {
+    "label": "C",
+    "provenance": "A letter from the US Secretary of War (Patterson) to the US Acting Secretary of State (Acheson), Washington, 19 December 1945.",
+    "citation": "FRUS, 1945, vol. II, doc. 570 (file 840.48 Refugees/12–1945).",
+    "parts": [
+     "General McNarney reports that an estimated 300 persons per day, mostly Polish Jews, are crossing the border into Bavaria despite Military Government Law 161 prohibiting such entry, and that 250 Polish Jews are arriving in Berlin daily. These movements are in addition to the return to Germany of German populations of Poland, Hungary and Czechoslovakia with respect to which agreement was reached in the Berlin Protocol and more recently in the Control Council. The potential extent of the movement of persecutees cannot be determined accurately. From a realistic viewpoint, the United States Zone appears to most persecuted persons as the only accessible safehaven remaining in Europe.",
+     "If no progress is made in resettlement activities, and none whatsoever appears to have been made to date, every additional person claiming to be persecuted who is admitted to the United States Zone must be cared for indefinitely. We would, in effect, be expanding the “hard core” of non-repatriables rather than reducing it.",
+     "As a result of the insistence of this Government, UNRRA was prohibited by its Council last August from providing basic supplies for displaced persons in Germany."
+    ],
+    "glossary": [
+     "General McNarney: US commander in Germany. Military Government Law 161 (in the letter) prohibited entry into the US zone."
+    ]
+   }
+  ],
+  "key": {
+   "q1": [
+    "A: Soviet demand for 'unhindered access' to camps holding Baltic, western Ukrainian and Byelorussian people it calls 'Soviet nationals' → the response was shaped by a dispute over who counted as a Soviet citizen and by the Yalta repatriation agreements.",
+    "A: complaint about 'anti-Soviet activities' and 'intimidation' in camps → the USSR saw refusal to return as manipulation; repatriation was politicised.",
+    "B: Britain avoids forcing Poles to make 'an immediate final decision'; some repatriated Poles had already come back → Western policy shaped by reluctance to force return and by doubts about conditions in Poland.",
+    "B: wish that returning DPs carry 'favourable recollections' and to keep the issue out of the Allied Control Commission to avoid 'Soviet intervention' → Cold War suspicion and political image shaped the response.",
+    "Connection: A and B are two sides of the same dispute: the USSR wants rapid return and access; Britain wants voluntary, delayed return."
+   ],
+   "q2": [
+    "Author: US Secretary of War, responsible for the Army that ran the US zone → focuses on the Army's practical burden (care, supplies, staff losses through demobilisation).",
+    "Purpose: to push the State Department into a 'firm policy decision' and a civilian agency → may stress problems and urgency to shift responsibility away from the Army.",
+    "Date: December 1945, months after the summer repatriations, when Polish Jews were entering the zone (300 a day into Bavaria) → shows a new phase: post-war flight of persecutees, not wartime DPs.",
+    "Evidence: relies on McNarney's cable and admits the potential numbers 'cannot be determined accurately' → useful for the US government's perception, weaker as a count.",
+    "Context of UNRRA limits: US insistence that UNRRA not supply basic needs, and some UNRRA members opposing help for those refusing return → shows organisational and political constraints on the response.",
+    "Limit: internal US view; nothing from DPs or from the Soviet side."
+   ],
+   "q3": [
+    "A: Soviet government → repatriation as a right under agreements; non-return blamed on fascist/émigré pressure; response should be faster and allow Soviet access.",
+    "B: British government → voluntary, orderly return; distrust of Soviet influence; concern for Britain's and America's image in Poland.",
+    "C: US War Department → practical burden, new Jewish refugees, no policy on asylum, need for resettlement and a civilian agency.",
+    "Similarity: B and C both point toward people who would not or could not return (non-repatriables), and the need for planning beyond repatriation.",
+    "Difference: A treats non-return as illegitimate and engineered; B and C treat it as a real problem requiring choice or asylum.",
+    "Overall: the response was shaped by wartime agreements, emerging East–West suspicion, practical capacity and the limits placed on UNRRA."
+   ]
+  }
+ },
+ "fs4b_why_boat": {
+  "title": "Why people left Vietnam by boat, 1979–1980",
+  "iq": "Why did people leave Vietnam by boat in 1979–1980?",
+  "sources": [
+   {
+    "label": "A",
+    "provenance": "A telegram from the US Embassy in Bangkok to the US State Department, 21 February 1979, reporting interviews with newly arrived Vietnamese refugees at Songkhla camp, southern Thailand, on 13–15 February 1979.",
+    "citation": "FRUS, 1977–1980, vol. XXII, doc. 46 (telegram 5698; CIA, Executive Registry Subject Files).",
+    "parts": [
+     "Vietnamese refugees arriving in Thailand in February described to us, in a series of interviews in Songkhla Feb 13–15, increasing despair among South Vietnamese over conditions in Vietnam and the directions in which Hanoi is seemingly taking the nation. To them the Vietnamese invasion of Kampuchea reflects Hanoi’s devotion to ideology, military power, and domination rather than the pragmatism, reconstruction, and reconciliation, which sympathetic southern Vietnamese hoped would characterize the policies of a reunified Vietnam, commented a former professor from Can Tho University. The government distrusts its own people and lies to them, he added.",
+     "“Socialist transformation,” floods, corruption and the war with Kampuchea have devastated the southern economy. Inflation now poses a threat to survival. The standard of living drops steadily. The government blames the economic disaster on the threat from China, either directly, or through “Chinese lackies” in Kampuchea. These are common themes in the refugees’ stories.",
+     "Despite the doubling or worse of prices, salaries for those lucky enough to be allowed to work have not changed.",
+     "Farmland was all collectivized early in 1978."
+    ],
+    "glossary": [
+     "Kampuchea: Cambodia. Vietnam invaded it in December 1978."
+    ]
+   },
+   {
+    "label": "B",
+    "provenance": "A report by the US consul at Songkhla, southern Thailand, on the motivations of Vietnamese boat refugees, sent by the US Embassy in Bangkok to the State Department on 30 December 1980.",
+    "citation": "FRUS, 1977–1980, vol. XXII, doc. 148 (telegram 61499, part B; National Archives, RG 59).",
+    "parts": [
+     "Those among recent arrivals affiliated with the former government’s now discredited civil or military bureaucracy indeed have no future in their native country. They have been systematically deprived of their political, economic and social rights with little chance that these lost human rights can be recouped. Many of those in this category who reach Songkhla have only recently been released from “reeducation camps” or escaped from “new economic zones”. Others are family members of those who cannot leave such places or have died in them, and who have been so tarred by that family association that they have no future in their own homeland. For these people there is little alternative but to escape Vietnam and seek a new life. In years past, these people may well have represented a majority of those coming out. Today, however, they are a definite minority of those arriving in Songkhla camp—at most twenty percent.",
+     "Under such circumstances it should not be surprising that at least one-half of all newly arrived refugees in Songkhla give as their primary motive for leaving Vietnam the desire to seek a better economic life for themselves and their children in the United States.",
+     "The most important of these is the almost certain knowledge that they will be resettled in the United States."
+    ],
+    "glossary": []
+   },
+   {
+    "label": "C",
+    "provenance": "A comment by the refugee section of the US Embassy in Bangkok, attached to the same telegram of 30 December 1980 to give a different view from the consul's report (Source B).",
+    "citation": "FRUS, 1977–1980, vol. XXII, doc. 148 (telegram 61499, part C).",
+    "parts": [
+     "Boat refugees are leaving Vietnam for a variety of reasons. We continue to see a significant proportion of political refugees, some fresh out of prison or re-education. Others, including members of the middle-class, former civil and military personnel, students and the Chinese flee because they see an utterly hopeless future. Such individuals constitute 3/4 of the U.S./boat refugee caseload in Thailand. Some might term such refugees “economic” but to the extent that they are from segments of society being systematically and intentionally defined out of the new Communist system, they are victims of the political policies of the SRV.",
+     "Without doubt the U.S. and third country resettlement programs do have a magnetic effect. Yet dissatisfaction and hopelessness are so pervasive in Vietnam that many refugees would continue to flee even if it meant an indefinite stay in refugee camps. This would not be a totally unacceptable outcome, but the problem is that without resettlement offtake the temporary asylum countries would soon close their doors. Our belief (shared by most of those who screen and interview the refugees) that many refugees would opt to leave Vietnam even for an indefinite stay in the refugee camps, sharply distinguishes the boat refugee flow from a migrant stream. In other words, even in the absence of “pull factors,” “push factors” would continue to drive many Vietnamese on to refugee boats."
+    ],
+    "glossary": [
+     "SRV: Socialist Republic of Vietnam."
+    ]
+   }
+  ],
+  "key": {
+   "q1": [
+    "A: despair at Hanoi's war in Kampuchea and distrust of government ('lies to them') → political alienation as a push factor.",
+    "A: 'Socialist transformation', floods, corruption, war → economic collapse; inflation 'threat to survival'; prices doubled but salaries unchanged → economic push factors.",
+    "A: farmland collectivised early in 1978 → policy-driven economic change behind departure.",
+    "B: political refugees (former regime, re-education camps, new economic zones) are 'at most twenty percent' → persecution was real but, by late 1980, a minority motive in the consul's view.",
+    "B: 'at least one-half' left for a 'better economic life' in the US; near-certain resettlement → pull factors and economic aims.",
+    "Connection: A and B both stress economic hardship, but A frames it as a result of government policy (push), B as a search for prosperity (pull)."
+   ],
+   "q2": [
+    "Author: the embassy's refugee section, the office that processes refugees for the US programme → close, long-term contact with case files; also an interest in defending the programme.",
+    "Purpose: written to answer the Songkhla report and to argue that resettlement is needed 'to preserve temporary asylum' → it stresses push factors and the political character of the flow.",
+    "Evidence: uses statistics only for refugees accepted by the US programme (75% professionals, middle class, students, officials) → useful for that caseload, not for all boat refugees, so may over-represent political cases.",
+    "Date: December 1980, after the 1979 crisis and Geneva → reflects debate over whether later departures were refugees or migrants; useful for the IQ's later period.",
+    "Limit: a US official view; no direct refugee voices; written inside a policy argument (push vs pull)."
+   ],
+   "q3": [
+    "A: refugees' accounts reported by US officials (Feb 1979) → push: war, distrust, economic collapse from state policy.",
+    "B: US consul at Songkhla (Dec 1980) → mostly pull: economic betterment and certainty of US resettlement; persecution a minority.",
+    "C: US embassy refugee section (Dec 1980) → mostly push: whole groups 'defined out' of the communist system; people would flee even without resettlement.",
+    "Similarity: all three accept economic hardship and some political persecution; B and C agree resettlement programmes have a 'magnetic effect'.",
+    "Difference: B and C, from the same embassy and date, disagree on weighting push and pull; A predates both and is closer to the refugees' own words.",
+    "Judgement: together they show mixed motives; best answers weigh who is speaking and why (programme defence vs scepticism)."
+   ]
+  }
+ },
+ "fs4b_us_response": {
+  "title": "The US response to Indochinese refugees, 1977–1978",
+  "iq": "Why did the United States expand its response to Indochinese refugees in 1977–1978?",
+  "sources": [
+   {
+    "label": "A",
+    "provenance": "A memorandum from the US Secretary of State (Vance) to President Carter, Washington, 23 June 1977.",
+    "citation": "FRUS, 1977–1980, vol. XXII, doc. 110 (Carter Library).",
+    "parts": [
+     "Many Indochinese refugees who are escaping by sea are drowning because, with no guarantee that they will be accepted by any country, masters of passing ships refuse to pick them up. The crux of the problem is to break the logjam on resettlement of refugees so that Asian countries will grant temporary asylum to those who reach their shores.",
+     "I believe the United States bears a special responsibility for both groups of refugees—a matter of basic human rights. I am therefore asking for your concurrence in a request to the Attorney General that he use his parole power on an urgent basis to admit 15,000 refugees into the U.S. to stop this tragic loss of life and suffering.",
+     "In my view, both the past American role in Indochina and this Administration’s deep commitment to human rights require that we take immediate action."
+    ],
+    "glossary": []
+   },
+   {
+    "label": "B",
+    "provenance": "A telegram from the US Embassy in Bangkok to the State Department and to the US Vice President's party in Manila, 3 May 1978.",
+    "citation": "FRUS, 1977–1980, vol. XXII, doc. 126 (telegram 12853; Carter Library, Mondale Papers).",
+    "parts": [
+     "Despite the impending boat refugee crisis, we must not lose sight of the fact that the total Indochinese refugee population in UNHCR-supported camps in Thailand is over 100,000. There was forcible repatriations from north Thailand to Laos as recently as March 27 (Ref C). Pressures on Prime Minister Kriangsak to reverse his policy of accepting Indochinese refugees are gathering strength. The new U.S. program should offer some assurance to the Thai of an orderly and substantial flow of Indochinese boat refugees to the United States. However, it is essential that our program encompass a balance between boat cases and land refugees to encourage Thai acceptance of refugees coming across border. Further whatever hopes we have for significant refugee resettlement is dependent on continuing USG acceptance of a good number of refugees from inland camps.",
+     "There is a final proposal which would have the greatest immediate importance in clearing up the backlog of refugees approved for the U.S. program—namely, the establishment of a transit center in the United States. This would allow the immediate departure of approved refugees and would thus be the most important step we could take in insuring that countries of first asylum accept new boat refugees on a continuing basis. We recognize there are domestic political obstacles. But given the seriousness of the refugee situation we believe we have to address this issue again since a reception center in the US would have more impact than all the other innovations combined, both on refugee movement and politically on the Thai and other governments."
+    ],
+    "glossary": [
+     "RTG: Royal Thai Government. Kriangsak: Thai Prime Minister. USG: United States Government."
+    ]
+   },
+   {
+    "label": "C",
+    "provenance": "A US record of a conversation in New York, 30 November 1978, between a US State Department official (Oakley) and a Vietnamese official (Co), during talks on normalising US–Vietnamese relations.",
+    "citation": "FRUS, 1977–1980, vol. XXII, doc. 33 (Department of State, Lot 94D430).",
+    "parts": [
+     "The United States itself is of course a nation of immigrants, made up of all sorts of people who fled religious or political persecution. We have a firm commitment to free emigration and a humanitarian tradition of welcoming refugees to our country. In this connection, I would note that Vietnamese refugees have done particularly well after their arrival in the United States. You may have seen a November 27 article in U.S. News and World Report which said that 95 percent of the Vietnamese refugees have found work.",
+     "But, the present situation, with well over 10,000 persons per month leaving Vietnam, serves no one’s interest. Some organization must be brought to this situation, as you have done with individuals departing for France and Taiwan. This need not necessarily be done on the basis of formal agreements. Tacit arrangements could also serve to resolve this problem. This is the sort of problem which can be resolved, as was possible following World War II in Europe.",
+     "We would hope that a means could be found whereby departures from your country could be better organized. It is particularly important to resolve the reports that individuals are required to make a payment to officials of your government in order to depart. This has a very bad effect on Vietnam’s international image."
+    ],
+    "glossary": [
+     "UNHCR: UN High Commissioner for Refugees."
+    ]
+   }
+  ],
+  "key": {
+   "q1": [
+    "A: refugees drowning because ships refuse to pick them up when no country guarantees acceptance → humanitarian crisis at sea as a reason.",
+    "A: the 'logjam on resettlement' stops Asian countries granting temporary asylum → the US must resettle to keep first asylum open (strategic-humanitarian logic).",
+    "A: 'special responsibility', 'basic human rights', 'past American role in Indochina' → moral obligation and Carter's human-rights policy.",
+    "B: over 100,000 in UNHCR camps in Thailand, forcible repatriations to Laos, pressure on Kriangsak → fear that Thailand would close its border.",
+    "B: a balanced US intake of boat and land cases and a US transit centre would keep first-asylum countries 'hospitable' → expansion as a tool to influence regional governments.",
+    "Connection: A and B share the reasoning that US resettlement keeps asylum open in Southeast Asia."
+   ],
+   "q2": [
+    "Context: a diplomatic conversation during normalisation talks, recorded by the US side → the refugee issue is used as leverage and appears beside Cambodia, China and the Soviet treaty.",
+    "Purpose: to press Hanoi to 'organise' departures and stop bribes, presenting the US as a generous 'nation of immigrants' → self-image and persuasion shape the content.",
+    "Date: November 1978, as departures exceeded 10,000 a month and before the December UNHCR meeting → shows US concern growing as numbers rose.",
+    "Audience: a Vietnamese official → the speaker avoids blaming the central government directly ('we do not have proof'), so the source understates US accusations.",
+    "Useful for: why the US wanted an orderly-departure approach and how domestic politics (Congress, Bell's testimony) mattered; limited as evidence of Vietnamese views (Co's reply on refugees is not given)."
+   ],
+   "q3": [
+    "A: Secretary of State to the President → moral responsibility and human rights; resettlement to unlock first asylum.",
+    "B: US embassy in Thailand → regional politics: keeping Thailand and Malaysia willing; practical processing.",
+    "C: US diplomat to Vietnam → pressure on Hanoi; US generosity as image; refugees as a problem of organisation and international reputation.",
+    "Similarity: all three present the crisis as beyond what neighbours can absorb and look for US action to stabilise the region.",
+    "Difference: A stresses moral duty; B stresses influence over host governments; C shifts responsibility to Vietnam.",
+    "All are US government sources: none shows refugee or Southeast Asian governments' own words; this limits the IQ's answer to official US reasoning."
+   ]
+  }
+ },
+ "w17_cambodia_response": {
+  "title": "Responding to Cambodians in Thailand, 1979",
+  "iq": "What was the response to Cambodians who fled to Thailand in 1979?",
+  "sources": [
+   {
+    "label": "A",
+    "provenance": "A report by Rosalynn Carter, wife of the US President, on her visit to refugee camps in Thailand on 8–10 November 1979, prepared in the Office of the First Lady, Washington (undated).",
+    "citation": "FRUS, 1977–1980, vol. XXII, doc. 71 (Carter Library).",
+    "parts": [
+     "At the refugee camps in Thailand, I witnessed incredible starvation, disease, dislocation and suffering. At the Sakeo Holding Center for Cambodians I saw many children separated from their parents, afflicted with malaria and malnutrition. In the Lao Refugee Camp at Ubon, conditions were substantially better, yet many of the camp’s inhabitants have waited three or four years for approval to resettle abroad. They wait, hoping not to be forgotten by the world. At the Refugee Transit Center in Bangkok, I observed overcrowded and humiliating conditions which refugees awaiting final processing for emigration must endure. These were emotionally wrenching scenes, and I shall never forget them.",
+     "The Thai government is dealing with the massive influx of refugees with compassion. They have opened their borders to fleeing Lao and Cambodians as well as Vietnamese boat people. And they are now establishing holding centers to handle these displaced people away from the border areas where fighting threatens. These decisions pose risks and pressures for the government of Prime Minister Kriangsak. Failure by the international community to provide visible and demonstrable political, economic, and security support to the Thais could undercut their current humanitarian approach. We must give Thailand our support and understanding.",
+     "The relief efforts of international agencies and voluntary groups in Bangkok is impressive. They have performed heroic services under the most trying circumstances. Yet I return with the conviction that coordination of such efforts in Thailand must be improved to assure maximum use of limited financial and human resources."
+    ],
+    "glossary": []
+   },
+   {
+    "label": "B",
+    "provenance": "A letter from the Prime Minister of Thailand, General Kriangsak Chomanan, to US President Carter, Bangkok, 7 December 1979.",
+    "citation": "FRUS, 1977–1980, vol. XXII, doc. 181 (Carter Library).",
+    "parts": [
+     "We are greatly encouraged when we learn soon after Mrs. Carter’s departure that the US Government has now decided to expedite the emergency relief aid for the Kampuchean refugees and to increase the intake of refugees from Thailand to the United States. No doubt, such actions are bound to generate wider international response resulting in more contributions both in cash and in kind, as well as increased resettlements in third countries of the refugees now residing in Thai holding centers. Already, we are witnessing an increase in these contributions or pledges of contributions, which we hope will help to lessen the financial burden of Thailand.",
+     "As you are aware, the root cause of the Kampuchean refugees has been and will continue to be the ongoing war of aggression committed by Vietnam against Kampuchea. Although we have now succeeded in bringing the majority of the world to our side as evidenced by the recent voting in the UN General Assembly on the item “the Situation in Kampuchea”, there is still a pressing need for us to continue to focus its attention on this problem. Indeed we cannot afford to be complacent. We cannot allow the world’s conscience which has been awakened, and the renewed interest shown by the American public towards this matter, to ever slip into oblivion if we are to achieve the final results that have been much hoped for. Instead, it seems to me that constant and continuous pressure—both political and diplomatic, and for that matter even economic—must be brought to bear upon the Vietnamese so that they may soon find it to be in their interest to change the course of policy."
+    ],
+    "glossary": [
+     "Kampuchea: Cambodia."
+    ]
+   },
+   {
+    "label": "C",
+    "provenance": "A joint statement by the Foreign Ministers of the Association of Southeast Asian Nations (ASEAN), Kuala Lumpur, 14 December 1979, as sent to Washington by the US Embassy in Malaysia.",
+    "citation": "FRUS, 1977–1980, vol. XXII, doc. 144 (telegram 16956; Carter Library, Mondale Papers).",
+    "parts": [
+     "The continued fighting along and near the Thai/Kampuchean border has caused a massive influx of over 120,000 Kampucheans into Thailand with another 600,000 poised along the border to enter Thai territory. It has also resulted in the uprooting of some 30,000 Thai villagers from their traditional places of domicile along the border. The Foreign Ministers agreed that the situation along the Thai/Kampuchean border constitutes a serious threat to the peace, security and stability of the Southeast Asian region as a whole.",
+     "The Foreign Ministers emphasized that they have always had reservations about Pol Pot and have made this clear in their statements. The Foreign Ministers stated that they will continue to recognise the Government of Democratic Kampuchea whose credentials were accepted by the United Nations General Assembly at its recent thirty-fourth session. To do otherwise would only be to put the stamp of approval on the act of foreign military intervention and the imposition of a regime which is sustained by foreign military forces. It would also hamper efforts to seek a lasting political solution to the Kampuchean problem."
+    ],
+    "glossary": [
+     "Democratic Kampuchea: the Khmer Rouge government overthrown by Vietnam's invasion. ASEAN in 1979: Indonesia, Malaysia, the Philippines, Singapore, Thailand."
+    ]
+   }
+  ],
+  "key": {
+   "q1": [
+    "A: starvation, disease, separated children in Thai holding centres (Sakeo) → scale of need that the response faced.",
+    "A: Thailand 'opened their borders' and set up holding centres away from the fighting → Thai national response of temporary asylum.",
+    "A: risks for Kriangsak; need for 'visible ... support' and better coordination of agencies → the response depended on international backing.",
+    "B: the US decision to expedite relief and increase resettlement; rising contributions 'to lessen the financial burden' → international response through aid and resettlement.",
+    "B: 'root cause' is Vietnam's 'war of aggression'; calls for political, diplomatic and economic pressure on Vietnam → the response was also political, not only humanitarian.",
+    "Connection: A and B agree that Thailand carried a heavy burden and needed US support."
+   ],
+   "q2": [
+    "Origin: ASEAN foreign ministers (regional bloc including Thailand) → a collective regional government perspective.",
+    "Purpose: a public diplomatic statement to build pressure for Vietnamese withdrawal and support Thailand → frames refugees as a security threat and a result of 'foreign forces'.",
+    "Date: December 1979, after UN General Assembly resolution 34/22 and while 600,000 were reported 'poised along the border' → useful for how the region saw the scale and security risk.",
+    "Recognition of Democratic Kampuchea despite 'reservations about Pol Pot' → shows political priorities (opposing Vietnam's intervention) shaped the response more than humanitarian ones.",
+    "Limits: diplomatic language; reached Washington via the Malaysian foreign ministry and US embassy; no detail on relief on the ground."
+   ],
+   "q3": [
+    "A: US First Lady after a visit → humanitarian: suffering, children, praise for Thailand, urgent aid.",
+    "B: Thai Prime Minister → gratitude and appeal: burden on Thailand, Vietnam as root cause, wants pressure and economic help.",
+    "C: ASEAN ministers → regional security: border threat, UN observers, political solution, recognition of Democratic Kampuchea.",
+    "Similarity: B and C share the political framing (Vietnam's intervention, need for a political solution); A and B share the humanitarian burden on Thailand.",
+    "Difference: A is mainly humanitarian; C barely mentions relief; B mixes both and adds economic requests.",
+    "Overall: the response combined humanitarian aid, temporary asylum and Cold War diplomacy; none of the sources gives the refugees' own voices."
+   ]
+  }
+ },
+ "w18_laos_hmong": {
+  "title": "Laos and the Hmong, 1978–1979",
+  "iq": "How was displacement from Laos experienced by the Hmong and other refugees in 1978–1979?",
+  "sources": [
+   {
+    "label": "A",
+    "provenance": "A telegram from the US Embassy in Vientiane to the State Department, 3 November 1978, reporting a meeting on 30 October 1978 between US Assistant Secretary of State Holbrooke and the Lao Acting Foreign Minister, Khamphay Boupha.",
+    "citation": "FRUS, 1977–1980, vol. XXII, doc. 30 (telegram 1144; Department of State, Lot 94D430).",
+    "parts": [
+     "Khamphay explained that all Lao were attending political seminars, not just former RLG officials. After their studies, they went home and went back to work. He said that the LPDR’s human rights record was much better than the RLG’s. As for the Meo, the LPDR wanted to help them to lead a better life in the lowlands, but when Meo took up arms against the government, the LPDR had to enforce order. Some of these Meo had been trained and armed by the U.S. in the past.",
+     "Holbrooke expressed concern about shooting at people trying to cross the Mekong as refugees. This practice contravened the UN Charter. Khamphay said that anyone could ask permission and leave Laos legally, but those who left without asking permission were usually criminals and outlaws. Trying to stop them was normal border control and normal police activity such as that which took place in the U.S."
+    ],
+    "glossary": [
+     "Meo: an older name for the Hmong. RLG: Royal Lao Government (before 1975). LPDR: Lao People's Democratic Republic."
+    ]
+   },
+   {
+    "label": "B",
+    "provenance": "A telegram from the US Embassy in Bangkok to the State Department, 25 April 1978, prepared for the US Vice President's visit to Thailand.",
+    "citation": "FRUS, 1977–1980, vol. XXII, doc. 165 (telegram 12048; Carter Library, Mondale Papers).",
+    "parts": [
+     "RTG approach to land case refugees has always been more ambiguous. Essentially, RTG policy discouraging refugees from crossing the Mekong is implemented by governors and local officials in a widely varying manner. On at least three occasions, latest being March 27 incident in Chiang Rai area, local officials have apparently engaged in forceable repatriation of individual refugee groups, in effect turning them over to Lao authorities. More general pattern has ranged from acceptance of refugees by Nan Governor, and more recently the Nongkhai Governor, through verbal efforts to dissuade refugees from entering Thailand to coercive measures forcing refugees across Mekong, but falling short of actually turning them over to Lao officials. Overall result of this policy has been a significant decline in number of land refugees entering Thailand. However monthly statistics show that fair numbers are in fact slipping across border. In particular case of Hmong fleeing from Vietnamese/Lao troops in Phu Bia area and crossing into Nongkhai, RTG is allowing their entry, despite initial negative attitudes of some local officials."
+    ],
+    "glossary": [
+     "RTG: Royal Thai Government. Mekong: the river forming much of the Thai–Lao border. Phu Bia: a mountain area in Laos."
+    ]
+   },
+   {
+    "label": "C",
+    "provenance": "A telegram from the US chargé d'affaires in Vientiane to Assistant Secretary of State Holbrooke, 4 September 1979, written as his posting in Laos ended.",
+    "citation": "FRUS, 1977–1980, vol. XXII, doc. 58 (telegram 640; Carter Library).",
+    "parts": [
+     "The human rights problem is a serious one. Drawing the Lao closer to the Thai can have a beneficial long-term effect, and in the short run, our pointed presentations to them on the Hmong gas issue (Vientiane 594, 595, and 616) will hopefully be helpful. I would hope that two moves in this area could be made: First, that either I or my successor be authorized to give the Lao what evidence we have on this problem, and second, that we do what we can to lay to rest the “genocide” canard. The LPDR’s campaign against the dissident Hmong is not particularly nice—no war is—but it is not directed against Hmong as a racial group and it is supported by many Hmong. Loose use of the “genocide” shibboleth weakens our real human rights case and interferes with broader policy aims."
+    ],
+    "glossary": [
+     "LPDR: Lao People's Democratic Republic."
+    ]
+   }
+  ],
+  "key": {
+   "q1": [
+    "A: Lao minister says the Meo (Hmong) were offered 'a better life in the lowlands' but 'took up arms' and some had been armed by the US → the Lao government frames Hmong displacement as counter-insurgency against former US allies.",
+    "A: 'political seminars' for former RLG officials → re-education as an experience the US raised (fear of reprisals).",
+    "A: shooting at people crossing the Mekong; leavers called 'criminals and outlaws' → flight was illegal and dangerous; refugees risked being shot.",
+    "B: Thai local officials forcibly repatriated groups, or used 'coercive measures forcing refugees across Mekong' → arrival in Thailand was uncertain and refugees could be pushed back.",
+    "B: Hmong 'fleeing from Vietnamese/Lao troops in Phu Bia' allowed into Nongkhai → Hmong fled military operations; reception varied by province.",
+    "Connection: A and B together show danger at both ends of the crossing."
+   ],
+   "q2": [
+    "Author and timing: the outgoing US chargé in Vientiane (Sept 1979), writing privately to Holbrooke as he leaves → candid, policy-focused advice.",
+    "Purpose: to argue for a policy of 'differentiation' (better treatment of Laos than Vietnam) → he plays down the Hmong 'genocide' charge because it 'interferes with broader policy aims'.",
+    "Access: based in Vientiane with contact with Lao leaders, not with Hmong in the hills or camps → limited evidence of Hmong experience.",
+    "Context: the 'Hmong gas issue' was being raised with the Lao → the source confirms a US concern about chemical attacks while denying genocidal intent.",
+    "Use: shows how US officials judged the campaign against the Hmong ('not particularly nice—no war is'); must be weighed against Hmong testimony absent from these sources."
+   ],
+   "q3": [
+    "A: Lao government (via a US record) → Hmong as armed rebels and former US clients; leavers as criminals; re-education as normal 'seminars'.",
+    "B: US embassy in Thailand → refugees' insecure reception: forcible return, coercion, but some Hmong admitted.",
+    "C: US chargé in Laos → campaign against 'dissident Hmong' is war, not genocide; human-rights case should be made carefully for policy reasons.",
+    "Similarity: A and C both see a military campaign against armed Hmong (though C criticises it); B and C both come from US officials balancing policy with humanitarian concern.",
+    "Difference: A denies wrongdoing; C admits harsh conduct and 'gas issue'; B shows another government (Thailand) adding to the experience of displacement.",
+    "No source gives Hmong voices; strong answers note this gap when judging how displacement was experienced."
+   ]
+  }
+ },
+ "w19_cambodia_why": {
+  "title": "Why Cambodians fled to the Thai border, 1979–1980",
+  "iq": "Why did so many Cambodians flee to the Thai border in 1979–1980?",
+  "sources": [
+   {
+    "label": "A",
+    "provenance": "An intelligence assessment by the US Central Intelligence Agency (CIA), 'Kampuchea: Famine, Fighting, and Refugees' (NI 79-10007), September 1979, key judgments.",
+    "citation": "FRUS, 1977–1980, vol. XXII, doc. 56 (CIA, Office of the DCI).",
+    "parts": [
+     "We estimate that the Kampuchean population has been reduced over the past decade from more than 7 million to around 5.8 million. At the same time, the amount of farmland in crop production has been severely reduced.",
+     "The estimated numbers of persons facing starvation is in the range of 2.25–3.5 million. The brunt of this disaster will be borne by those living in or near towns and cities.",
+     "Many factors will influence the refugee flow, but, should famine become widespread, tens of thousands each month may try to cross into Thailand.",
+     "The fighting will intensify in the dry season due to start in November, and will adversely affect the security and food supplies of the civilian population. There is little prospect for a negotiated peace at present."
+    ],
+    "glossary": []
+   },
+   {
+    "label": "B",
+    "provenance": "A letter from the Prime Minister of Thailand, General Kriangsak Chomanan, to US President Carter, Bangkok, 31 October 1979.",
+    "citation": "FRUS, 1977–1980, vol. XXII, doc. 178 (Carter Library).",
+    "parts": [
+     "The plights of the Kampuchean refugees are beyond anything humanly imaginable.",
+     "It is altogether clear that the entire Khmer race and civilization is now facing a real danger of extinction if nothing is done in time to alleviate their situation.",
+     "There can be no light at the end of the tunnel for the Kampuchean people, both inside and outside Kampuchea, so long as the war resulting from the armed intervention on the part of the Socialist Republic of Vietnam continues in that country. The mass exodus of the Kampucheans has been caused by widespread famine and starvation, which is a direct result of the ongoing armed conflict in that country."
+    ],
+    "glossary": []
+   },
+   {
+    "label": "C",
+    "provenance": "A US record of a meeting in Washington, 27 February 1980, between the US Secretary of State (Vance) and Prince Norodom Sihanouk, who called himself the 'traditional leader' of Cambodia.",
+    "citation": "FRUS, 1977–1980, vol. XXII, doc. 86 (Washington National Records Center, RG 330).",
+    "parts": [
+     "Since my liberation in January 1979, my country has faced two problems: a humanitarian/social problem and a political/military problem. There are many refugees in Thailand and inside Cambodia. I know that my compatriots, despite their dedication to their homeland and their love for their homeland, were anxious to leave Cambodia in order to find freedom and dignity because under the Khmer Rouge regime they did not enjoy any liberty or dignity. Now under Vietnamese colonialism they have lost their dignity and freedom once again. It is a terrible humiliation for our nation which is being colonized by Vietnam.",
+     "I request that the rich countries of the west accept more and more of my people until the time comes when my compatriots can go back to a free and independent Cambodia."
+    ],
+    "glossary": []
+   }
+  ],
+  "key": {
+   "q1": [
+    "A: population fell from over 7 million to about 5.8 million; farmland 'severely reduced' → long-term destruction (Khmer Rouge years and war) underlay the crisis.",
+    "A: 2.25–3.5 million facing starvation; if famine spreads, 'tens of thousands each month' may cross → famine as the main driver.",
+    "A: fighting to intensify in the dry season; no negotiated peace → conflict and insecurity as a second driver.",
+    "B: exodus 'caused by widespread famine and starvation', 'a direct result of the ongoing armed conflict' → agrees with A on famine, but blames Vietnam's 'armed intervention'.",
+    "B: 'entire Khmer race ... danger of extinction' → emphasises scale and urgency (purpose: an appeal).",
+    "Connection: both name famine and fighting; A is cautious and conditional, B assigns blame."
+   ],
+   "q2": [
+    "Speaker: Sihanouk, a Cambodian royal leader who lived under the Khmer Rouge for over three years and is seeking a political role → claims insider knowledge, but has political aims.",
+    "Audience and purpose: the US Secretary of State; Sihanouk wants Western support and acceptance of more refugees → frames flight as a search for 'freedom and dignity' and attacks 'Vietnamese colonialism'.",
+    "Date: February 1980, after Vietnam's invasion and the 1979 famine → his account links two phases (Khmer Rouge rule, then Vietnamese occupation).",
+    "Nature of record: a US memorandum of conversation, drafted by a US official → a summary of his words, not his own text.",
+    "Use: valuable for a Cambodian nationalist perspective on political causes; limited on famine and on the experiences of ordinary refugees."
+   ],
+   "q3": [
+    "A: CIA analysts → famine, fighting and population loss; neutral, estimate-based, focused on numbers.",
+    "B: Thai Prime Minister → famine caused by Vietnam's intervention; danger to Thailand and region; appeal for support.",
+    "C: Sihanouk → political oppression under the Khmer Rouge, then humiliation under Vietnam; asks the West to resettle refugees.",
+    "Similarity: B and C both blame Vietnam; A and B both stress famine and conflict.",
+    "Difference: A does not assign blame; C barely mentions famine and stresses freedom and dignity; B links the crisis to Thai security.",
+    "Strong answers judge which perspective best explains the 1979–1980 movement and note none is a refugee's own account."
+   ]
+  }
+ }
+}
