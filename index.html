@@ -169,6 +169,7 @@ function bestFor(sid){ const h = hist(); let best = null;
 // ---------- views
 function route(){
   const v = (location.hash || '#home').slice(1);
+  if (needsSignIn() && v !== 'account') return renderWelcome();
   document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.v === v || (v.startsWith('s-') && a.dataset.v === 'home')));
   if (v === 'ia') return renderIA();
   if (v === 'teacher' || v === 'account') return renderAccount();
@@ -280,12 +281,83 @@ async function feedback(k, bandKey){
     if (r.left) { fbs = r.left; LS.set('left', fbs); document.querySelectorAll('[data-left]').forEach(el => el.textContent = leftText()); }
     main.querySelector(`[data-fb="${CSS.escape(k)}"]`).innerHTML = fbHTML(h);
     const [sid, ti] = k.split('|'); paintTotal(sid, +ti);
+    logWritten(k, bandKey, h, ans);
   } catch (e) {
     const c = e.message; er.textContent = explain(c);
     if (c === 'bad_credentials') LS.set('auth', null);
   } finally { btn.disabled = false; btn.textContent = 'Get feedback'; }
 }
 async function save(k, h, answer){ /* progress stays on this device */ }
+
+// ---------- sign-in on first open (as in the Economics app)
+const LOG_NOTICE = 'Your teacher can see which sections and questions you practise, your marks and the time you spend. Your written answers stay on this device unless you press Get feedback.';
+const needsSignIn = () => !!CFG.feedbackEndpoint && !auth() && !owner && !sessionStorage.getItem('dp28:later');
+function renderWelcome(){
+  main.innerHTML = `<div class="login"><h2>Welcome</h2><p>This app follows our DP History course. Sections open on the Friday before each week and stay open so you can practise them again. It works offline after this first visit.</p>
+  <p>Sign in with the student ID and PIN from your teacher. You do this once on each device.</p>
+  <form id="wf"><label for="wsid">Student ID</label><input id="wsid" autocomplete="username" autocapitalize="characters" placeholder="e.g. S07" maxlength="4">
+  <label for="wpin">PIN</label><input id="wpin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8">
+  <button type="submit">Sign in</button> <span class="err" id="werr"></span></form>
+  <p class="meta">${esc(LOG_NOTICE)} Instant feedback is produced by an AI system, not by your teacher.</p>
+  <div id="later" ${navigator.onLine ? 'hidden' : ''}><button class="ghost" id="laterBtn">No connection: practise now, sign in later</button></div>
+  <p class="meta"><a href="#account">Teacher</a></p></div>`;
+  document.getElementById('wf').onsubmit = async ev => { ev.preventDefault(); const er = document.getElementById('werr'); er.textContent = '';
+    try { const j = await post('login', { studentId: document.getElementById('wsid').value.trim().toUpperCase(), pin: document.getElementById('wpin').value.trim() });
+      LS.set('auth', { studentId: j.studentId, token: j.token }); if (j.left) { fbs = j.left; LS.set('left', fbs); }
+      logEvent('open'); location.hash = '#home'; route(); } catch (err) { er.textContent = explain(err.message); } };
+  document.getElementById('laterBtn').onclick = () => { sessionStorage.setItem('dp28:later', '1'); route(); };
+  addEventListener('offline', () => { const l = document.getElementById('later'); if (l) l.hidden = false; }, { once: true });
+}
+
+// ---------- practice log for the teacher dashboard (never answer text; teacher preview is not logged)
+const APP_ID = 'dp28-history', BATCH = 100, MAX_QUEUE = 4000;
+const idb = (() => { let p = null;
+  const open = () => p || (p = new Promise((res, rej) => { const r = indexedDB.open('dp28-history', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('syncQueue', { keyPath: 'qid', autoIncrement: true });
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
+  const tx = async (mode, fn) => { const d = await open(); return new Promise((res, rej) => { const t = d.transaction('syncQueue', mode); const out = fn(t.objectStore('syncQueue'));
+    t.oncomplete = () => res(out && out.result !== undefined ? out.result : undefined); t.onerror = () => rej(t.error); }); };
+  return { add: ev => tx('readwrite', st => st.add(ev)), all: () => tx('readonly', st => st.getAll()), del: ids => tx('readwrite', st => ids.forEach(id => st.delete(id))) }; })();
+const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+const logOn = () => !!CFG.feedbackEndpoint && CFG.activityLog !== false && !owner;
+let flushTimer = null, flushing = false;
+async function logEvent(type, data = {}){
+  try { if (!logOn()) return; await idb.add({ eid: uuid(), t: new Date().toISOString(), type, ...data }); clearTimeout(flushTimer); flushTimer = setTimeout(flush, 5000); }
+  catch (e) { /* logging must never break practice */ }
+}
+async function flush(){
+  if (flushing || !navigator.onLine) return; flushing = true;
+  try {
+    const a = auth(); if (!CFG.feedbackEndpoint || !a || owner) return;
+    for (let round = 0; round < 50; round++) {
+      let q = await idb.all();
+      if (q.length > MAX_QUEUE) { await idb.del(q.slice(0, q.length - MAX_QUEUE).map(x => x.qid)); q = q.slice(-MAX_QUEUE); }
+      if (!q.length) return;
+      const batch = q.slice(0, BATCH);
+      try { await post('activity', { studentId: a.studentId, token: a.token, app: APP_ID, version: CFG.appVersion, events: batch.map(({ qid, ...ev }) => ev) }); }
+      catch (e) { if (e.message === 'bad_credentials') LS.set('auth', null); return; }
+      await idb.del(batch.map(x => x.qid));   // removed only after the server answered ok
+    }
+  } catch (e) { /* offline or busy: try again later */ } finally { flushing = false; }
+}
+const sectionOfHash = () => { const h = (location.hash || '#home').slice(1); return h.startsWith('s-') ? h.slice(2) : h === 'ia' ? 'IA' : ''; };
+function startTracking(){
+  let lastTouch = Date.now(); const minutes = new Map();
+  for (const ev of ['pointerdown', 'keydown', 'scroll', 'touchstart']) addEventListener(ev, () => { lastTouch = Date.now(); }, { passive: true, capture: true });
+  setInterval(() => { if (document.visibilityState !== 'visible' || Date.now() - lastTouch > 60000) return; const k = sectionOfHash(); minutes.set(k, (minutes.get(k) || 0) + 0.5); }, 30000);
+  const saveTime = async () => { const e = [...minutes.entries()].filter(([, m]) => m > 0); minutes.clear(); for (const [sectionId, m] of e) await logEvent('time', { sectionId, minutes: m }); };
+  setInterval(saveTime, 5 * 60000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveTime(); });
+  addEventListener('online', () => flush()); setInterval(() => flush(), 10 * 60000);
+  if (auth()) logEvent('open');
+  setTimeout(flush, 3000);
+}
+// One written answer marked (instant feedback or self-marking): words, share of marks, question type, draft number. No text.
+function logWritten(k, bandKey, h, text){
+  const [sid, ti, q] = k.split('|'), drafts = LS.get('drafts', {}); drafts[k] = (drafts[k] || 0) + 1; LS.set('drafts', drafts);
+  logEvent('written', { sectionId: sid === 'ia' ? 'IA' : sid, itemId: `${sid}:${ti}:${q}`, words: wc(text), score: Math.round(100 * h.mark / h.max) / 100,
+    kind: (h.self ? 'self-' : '') + bandKey, draft: drafts[k] });
+}
 
 // ---------- IA
 function renderIA(){
@@ -316,14 +388,14 @@ function renderAccount(){
     <form id="lf"><label for="sid">Student ID</label><input id="sid" autocomplete="username" autocapitalize="characters" placeholder="S01" maxlength="4">
     <label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8">
     <button type="submit">Sign in</button> <span class="err" id="lerr"></span></form>`;
-  html += `<p class="meta">Instant feedback is produced by an AI system, not by your teacher. Your answer is sent for marking with your student ID only (no name) and is not stored. Your answers and marks stay on this device.</p>
+  html += `<p class="meta">Instant feedback is produced by an AI system, not by your teacher. Your answer is sent for marking with your student ID only (no name) and is not stored. ${esc(LOG_NOTICE)}</p>
   <h3>Teacher preview</h3>${owner ? `<p>Teacher preview is on: every section is open on this device.</p><button class="ghost" id="pvOff">Turn off preview</button>` :
     `<form id="tf"><label for="tpin">Teacher PIN</label><input id="tpin" type="password" inputmode="numeric" autocomplete="off"><button type="submit">Open every section</button> <span class="err" id="terr"></span></form>`}</div>`;
   main.innerHTML = html;
   const lf = document.getElementById('lf');
   if (lf) lf.onsubmit = async ev => { ev.preventDefault(); const e = document.getElementById('lerr'); e.textContent = '';
     try { const j = await post('login', { studentId: document.getElementById('sid').value.trim().toUpperCase(), pin: document.getElementById('pin').value.trim() });
-      LS.set('auth', { studentId: j.studentId, token: j.token }); if (j.left) { fbs = j.left; LS.set('left', fbs); } renderAccount(); } catch (err) { e.textContent = explain(err.message); } };
+      LS.set('auth', { studentId: j.studentId, token: j.token }); if (j.left) { fbs = j.left; LS.set('left', fbs); } logEvent('open'); renderAccount(); } catch (err) { e.textContent = explain(err.message); } };
   const so = document.getElementById('soBtn'); if (so) so.onclick = () => { LS.set('auth', null); renderAccount(); };
   const tf = document.getElementById('tf');
   if (tf) tf.onsubmit = async ev => { ev.preventDefault();
@@ -341,16 +413,16 @@ main.addEventListener('click', e => {
   if (b.dataset.self) { const q = b.closest('.q'); main.querySelector(`[data-fb="${CSS.escape(b.dataset.self)}"]`).innerHTML = selfPanel(b.dataset.self, q.dataset.band); }
   if (b.dataset.smsave) { const k = b.dataset.smsave, bk = b.dataset.band, m = +main.querySelector(`select[data-sm="${CSS.escape(k)}"]`).value, max = B[bk].max;
     const h = { self: true, mark: m, max, band: bandLabel(bk, m), grade: grade(m, max), at: Date.now() }; const all = hist(); all[k] = h; LS.set('hist', all);
-    main.querySelector(`[data-fb="${CSS.escape(k)}"]`).innerHTML = fbHTML(h); const [sid, ti] = k.split('|'); paintTotal(sid, +ti); save(k, h, (main.querySelector(`textarea[data-k="${CSS.escape(k)}"]`) || {}).value || ''); }
+    main.querySelector(`[data-fb="${CSS.escape(k)}"]`).innerHTML = fbHTML(h); const [sid, ti] = k.split('|'); paintTotal(sid, +ti); const txt = (main.querySelector(`textarea[data-k="${CSS.escape(k)}"]`) || {}).value || ''; save(k, h, txt); logWritten(k, bk, h, txt); }
   if (b.dataset.go) { const q = b.closest('.q'); feedback(b.dataset.go, q.dataset.band); }
-  if (b.dataset.qz) { const z = IA.quiz[+b.dataset.qz], ok = (b.dataset.a === '1') === z.strong; document.getElementById('qa' + b.dataset.qz).textContent = (ok ? 'Yes. ' : 'Not quite. ') + z.why; }
+  if (b.dataset.qz) { const z = IA.quiz[+b.dataset.qz], ok = (b.dataset.a === '1') === z.strong; document.getElementById('qa' + b.dataset.qz).textContent = (ok ? 'Yes. ' : 'Not quite. ') + z.why;
+    const done = LS.get('quiz', {}); if (!(b.dataset.qz in done)) { done[b.dataset.qz] = ok; LS.set('quiz', done); logEvent('item', { sectionId: 'IA', itemId: 'ia:quiz:' + b.dataset.qz, score: ok ? 1 : 0, kind: 'quiz' }); } }
 });
 main.addEventListener('change', e => {
   if (e.target.id === 'iaSel') paintIABox();
   if (e.target.dataset.ck != null) { const c = LS.get('ck', {}); c[e.target.dataset.ck] = e.target.checked; LS.set('ck', c); }
 });
 window.addEventListener('hashchange', route);
-route();
 
 // ---------- start-up
 function net(){ const p = document.getElementById('net'); if (p) p.textContent = navigator.onLine ? '' : 'Offline: everything except instant feedback still works'; }
@@ -361,6 +433,7 @@ addEventListener('online', net); addEventListener('offline', net); net();
   sample = !!CFG.feedbackEndpoint;
   if (!sample) document.querySelectorAll('[data-go]').forEach(el => el.hidden = true);
   route();
+  startTracking();
   if ('serviceWorker' in navigator) {
     try { const reg = await navigator.serviceWorker.register('sw.js');
       reg.addEventListener('updatefound', () => { const w = reg.installing; if (w) w.addEventListener('statechange', () => {

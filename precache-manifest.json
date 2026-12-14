@@ -1,10 +1,10 @@
 {
- "version": "1afeb25a5ca8",
+ "version": "6ea4343292da",
  "files": [
   {
    "path": "config.json",
-   "bytes": 364,
-   "sha256": "f7a2037d3192e6be5257846b032816388dd3e7071cc28e3f30a6da93efca2aed"
+   "bytes": 386,
+   "sha256": "1143fd9485289a93761de349fc2ffb19e1d51dd3d5fde8fec80cd0f1b96f65a2"
   },
   {
    "path": "content/bands.json",
@@ -43,8 +43,8 @@
   },
   {
    "path": "index.html",
-   "bytes": 130977,
-   "sha256": "db1351a5eb48b7474ba3e14d1d7199fe2f698cce8e71db148e77ace5bb591c3a"
+   "bytes": 137520,
+   "sha256": "2eebff214b13c9995e9a786b32365247a9d31bfdfb4621f230a06d34e18600f7"
   },
   {
    "path": "manifest.webmanifest",
