@@ -1,10 +1,10 @@
 {
- "version": "1fbc20485b42",
+ "version": "1afeb25a5ca8",
  "files": [
   {
    "path": "config.json",
-   "bytes": 250,
-   "sha256": "d0e83761bb8f01027badef46316a9d4ea0efc3484426b0010e71a5235b78df12"
+   "bytes": 364,
+   "sha256": "f7a2037d3192e6be5257846b032816388dd3e7071cc28e3f30a6da93efca2aed"
   },
   {
    "path": "content/bands.json",
