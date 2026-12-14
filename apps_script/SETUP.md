@@ -14,6 +14,7 @@ The set-up is the same as the DP Economics practice app, with two differences: t
 6. In the **Students** tab, add one row per student:
    - `studentId`: S01, S02, …
    - `initials`: for example A.B.
+   - `level`: HL
    - `active`: TRUE
    - the last column: a 4–8 digit PIN
 
@@ -56,6 +57,37 @@ A spend limit in the Claude Console still works even if the script has a bug:
 - **Flags:** "off task" means the answer wasn't a real attempt (it gets 0). "check in" means the marker thought the text might show a student who needs support. Talk to the student and follow the school's safeguarding procedure. Students never see the flags.
 - **The answer is treated as data:** the marking instructions say to ignore any instructions written inside an answer. The reply is forced into a fixed format, so the box can't be used as a chatbot.
 - **AI disclosure:** the app tells students that instant feedback comes from an AI system, not the teacher. Anthropic's [guidelines for organisations serving minors](https://support.claude.com/en/articles/9307344-responsible-use-of-anthropic-s-models-guidelines-for-organizations-serving-minors) require this. The same guidelines ask organisations to follow child-safety and data-privacy law and to say so publicly, so check with the school before switching on.
+
+## Practice log and teacher dashboard
+
+The app keeps a practice log for the teacher dashboard in the DP Economics script. It works the same way as in the Economics app:
+
+- Students sign in on first open.
+- Each event is queued on the device, and the app sends it when the student is online.
+- The script appends it to the **Activity** tab.
+
+What is logged:
+
+| Event | When | What is recorded |
+|---|---|---|
+| `open` | The app is opened | Nothing else |
+| `written` | An answer is marked, with instant feedback or self-marking | The section, the question, the word count, the share of marks (`score`), the question type (`self-` in front when self-marked) and the draft number |
+| `item` | An IA quiz question is answered for the first time | Right or wrong |
+| `time` | Active use | Minutes per section |
+
+Answer text is never logged, and teacher preview is not logged. To stop the log, set `activity.enabled` to FALSE.
+
+**One-time upgrade for a sheet made before 14 Dec 2026:**
+
+1. Paste the new `Code.gs`.
+2. Run **upgradeForDashboard**. It adds the `level` column (HL) to Students, creates the Activity tab and adds the new setting. Hashed PINs are kept, so nobody needs a new PIN.
+3. **Deploy → Manage deployments → Edit (pencil) → Version: New version → Deploy**. The `/exec` address stays the same.
+
+**Show it on the dashboard:**
+
+1. The execution log of upgradeForDashboard prints this sheet's ID.
+2. In the Economics sheet's **Settings** tab, add this line to `dashboard.sources`: `DP History | <sheet ID>`
+3. If the Economics script belongs to a different Google account, share this sheet with that account (Viewer is enough).
 
 ## After changing Code.gs
 

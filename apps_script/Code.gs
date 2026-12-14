@@ -12,7 +12,11 @@
  * Spending is capped: a monthly budget (worked out from real token counts), per-student daily and weekly limits,
  * a cooldown, a class-wide daily cap and answer-length limits. Every cap is checked BEFORE the request is sent.
  *
+ * It also keeps the practice log for the teacher dashboard (Activity tab: section, question, score, minutes; never answer text).
+ * The dashboard itself lives in the DP Economics script, which reads this sheet (Settings there: dashboard.sources).
+ *
  * POST body (text/plain JSON): {action: "login", studentId, pin} | {action: "feedback", studentId, token, payload}
+ *   | {action: "activity", studentId, token, app, events: [{eid, t, type, sectionId, itemId, score, minutes, words, kind, draft}]}
  *   payload = {k: "section|task|part", text}
  *   reply   = {ok: true, feedback: {mark, max, band, position, summary, strengths[], improve[]}, left: {today, week}}
  * Set-up steps: SETUP.md.
@@ -20,12 +24,16 @@
 
 var SHEET_NAME = 'DP History Practice Feedback';
 var HARD_BUDGET_CEILING_USD = 50; // the Settings tab can never set a monthly budget above this
+var APP_ID = 'dp28-history';
+var EVENT_TYPES = ['open', 'item', 'notes', 'written', 'term', 'time'];
 
 var HEADERS = {
-  Students: ['studentId', 'initials', 'pinHash', 'active', 'newPin (typed here, replaced by a hash)'],
+  // Same layout as the Economics sheet, so the dashboard can read it (level is always HL here)
+  Students: ['studentId', 'initials', 'level', 'pinHash', 'active', 'newPin (typed here, replaced by a hash)'],
   Log: ['time', 'studentId', 'section', 'task', 'question', 'words', 'model', 'inputTokens', 'outputTokens', 'costUSD', 'status', 'flag'],
   Settings: ['key', 'value', 'note'],
-  Status: ['key', 'value']
+  Status: ['key', 'value'],
+  Activity: ['received', 'time', 'studentId', 'app', 'type', 'sectionId', 'itemId', 'score', 'minutes', 'words', 'kind', 'draft', 'eid']
 };
 
 var DEFAULT_SETTINGS = [
@@ -41,7 +49,8 @@ var DEFAULT_SETTINGS = [
   ['limit.cooldownSeconds', 60, 'wait between two requests from the same student'],
   ['limit.perDay', 60, 'safety cap for the whole class per day'],
   ['limit.maxOutputTokens', 6000, 'most tokens one marking may use (thinking plus feedback); also caps the cost per answer'],
-  ['limit.pinFailuresPerHour', 10, 'per student; further sign-in attempts refused for an hour']
+  ['limit.pinFailuresPerHour', 10, 'per student; further sign-in attempts refused for an hour'],
+  ['activity.enabled', true, 'TRUE = keep the practice log for the dashboard (section, question, score, minutes; never answer text)']
 ];
 
 // Longest answer accepted per markband (words); exam answers are far shorter. Shortest: 25 words.
@@ -73,19 +82,50 @@ function setup() {
 function hashNewPins() {
   var sh = sheet_('Students');
   var v = sh.getDataRange().getValues();
+  var c = studentCols_(v[0]);
   var n = 0;
   for (var r = 1; r < v.length; r++) {
-    var id = String(v[r][0] || '').trim().toUpperCase();
-    var pin = String(v[r][4] || '').trim();
+    var id = String(v[r][c.id] || '').trim().toUpperCase();
+    var pin = String(v[r][c.newPin] || '').trim();
     if (!id || !pin) continue;
-    if (!/^\d{4,8}$/.test(pin)) { sh.getRange(r + 1, 5).setValue('PIN must be 4-8 digits'); continue; }
-    sh.getRange(r + 1, 1).setValue(id);
-    sh.getRange(r + 1, 3).setValue(pinHash_(id, pin));
-    sh.getRange(r + 1, 5).setValue('');
+    if (!/^\d{4,8}$/.test(pin)) { sh.getRange(r + 1, c.newPin + 1).setValue('PIN must be 4-8 digits'); continue; }
+    sh.getRange(r + 1, c.id + 1).setValue(id);
+    sh.getRange(r + 1, c.pinHash + 1).setValue(pinHash_(id, pin));
+    sh.getRange(r + 1, c.newPin + 1).setValue('');
     n++;
   }
   Logger.log('PINs hashed: ' + n);
   return n;
+}
+
+/** Column positions in the Students tab, read from its header row (works before and after upgradeForDashboard). */
+function studentCols_(header) {
+  var h = (header || []).map(function (x) { return String(x).trim().split(' ')[0]; });
+  var at = function (name, dflt) { var i = h.indexOf(name); return i >= 0 ? i : dflt; };
+  return { id: at('studentId', 0), initials: at('initials', 1), level: at('level', -1), pinHash: at('pinHash', 3), active: at('active', 4), newPin: at('newPin', 5) };
+}
+
+/**
+ * Run ONCE on a sheet made before 14 Dec 2026: adds the "level" column (HL) to Students, so the tab matches the
+ * Economics layout the dashboard reads, and creates the Activity tab. Hashed PINs are kept; nobody needs to sign in again.
+ */
+function upgradeForDashboard() {
+  var sh = sheet_('Students');
+  var header = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
+  if (studentCols_(header).level < 0) {
+    sh.insertColumnAfter(2);
+    sh.getRange(1, 3).setValue('level').setFontWeight('bold');
+    var n = sh.getLastRow() - 1;
+    if (n > 0) {
+      var ids = sh.getRange(2, 1, n, 1).getValues();
+      sh.getRange(2, 3, n, 1).setValues(ids.map(function (r) { return [r[0] ? 'HL' : '']; }));
+    }
+  }
+  sheet_('Activity'); // created if missing
+  var set = sheet_('Settings'), keys = set.getRange(1, 1, set.getLastRow(), 1).getValues().map(function (r) { return r[0]; });
+  DEFAULT_SETTINGS.forEach(function (r) { if (keys.indexOf(r[0]) < 0) set.appendRow(r); });
+  Logger.log('Students tab: ' + sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].join(' | '));
+  Logger.log('Sheet ID for dashboard.sources: ' + PropertiesService.getScriptProperties().getProperty('SHEET_ID'));
 }
 
 /** Sends one test marking with a sample answer (costs about 2-3 cents), so the teacher can check the key and model. */
@@ -110,6 +150,7 @@ function doPost(e) {
     var student = auth_(body);
     if (body.action === 'login') return json_({ ok: true, studentId: student.studentId, token: makeToken_(student), left: left_(student.studentId) });
     if (body.action === 'feedback') return json_(feedback_(student, body.payload || {}));
+    if (body.action === 'activity') return json_({ ok: true, saved: activity_(student, body) });
     throw new Error('bad_action');
   } catch (err) {
     return json_({ ok: false, error: errorCode_(err) });
@@ -379,10 +420,11 @@ function auth_(body) {
 
 function findStudent_(id) {
   var v = sheet_('Students').getDataRange().getValues();
+  var c = studentCols_(v[0]);
   for (var r = 1; r < v.length; r++) {
-    if (String(v[r][0]).trim().toUpperCase() !== id) continue;
-    var act = String(v[r][3]).toUpperCase();
-    return { studentId: id, pinHash: String(v[r][2] || ''), active: v[r][3] === true || act === 'TRUE' || act === 'YES' };
+    if (String(v[r][c.id]).trim().toUpperCase() !== id) continue;
+    var a = v[r][c.active], act = String(a).toUpperCase();
+    return { studentId: id, pinHash: String(v[r][c.pinHash] || ''), active: a === true || act === 'TRUE' || act === 'YES' };
   }
   return null;
 }
@@ -401,6 +443,44 @@ function verifyToken_(token, st) {
 }
 function sign_(text) {
   return hex_(Utilities.computeHmacSha256Signature(text, PropertiesService.getScriptProperties().getProperty('TOKEN_SECRET'), Utilities.Charset.UTF_8));
+}
+
+/* ------------------------------------------------------------------ practice log (read by the dashboard) */
+
+/** Saves a batch of practice events for one signed-in student. Returns the number of rows written. */
+function activity_(student, body) {
+  var s = settings_();
+  if (String(s['activity.enabled']).toUpperCase() === 'FALSE') return 0;
+  var events = Array.isArray(body.events) ? body.events.slice(0, 200) : [];
+  var app = clean_(body.app, 30) || APP_ID;
+  var now = new Date();
+  var rows = [];
+  events.forEach(function (ev) {
+    if (!ev || EVENT_TYPES.indexOf(ev.type) < 0) return;
+    var t = new Date(ev.t);
+    if (isNaN(t.getTime()) || t.getTime() > now.getTime() + 86400000) t = now;
+    rows.push([now, t, student.studentId, app, ev.type, clean_(ev.sectionId, 20), clean_(ev.itemId, 80), num_(ev.score, 0, 1),
+      num_(ev.minutes, 0, 600), num_(ev.words, 0, 20000), clean_(ev.kind, 12), num_(ev.draft, 0, 99), clean_(ev.eid, 40)]);
+  });
+  if (!rows.length) return 0;
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var sh = sheet_('Activity');
+    sh.getRange(sh.getLastRow() + 1, 1, rows.length, rows[0].length).setValues(rows);
+  } finally { lock.releaseLock(); }
+  return rows.length;
+}
+
+/** Text from a student device is never trusted: keep plain characters only, and never let a cell start a formula. */
+function clean_(v, max) {
+  var t = String(v === undefined || v === null ? '' : v).replace(/[^\w .:,\-()\/']/g, '').slice(0, max);
+  return /^[=+\-@]/.test(t) ? "'" + t : t;
+}
+function num_(v, lo, hi) {
+  if (v === '' || v === undefined || v === null) return '';
+  var n = Number(v);
+  return isFinite(n) ? Math.min(hi, Math.max(lo, n)) : '';
 }
 
 /* ------------------------------------------------------------------ helpers */
@@ -433,7 +513,14 @@ function settings_() {
 function sheet_(name) {
   var id = PropertiesService.getScriptProperties().getProperty('SHEET_ID');
   if (!id) throw new Error('not_set_up');
-  return SpreadsheetApp.openById(id).getSheetByName(name);
+  var ss = SpreadsheetApp.openById(id);
+  var sh = ss.getSheetByName(name);
+  if (!sh && HEADERS[name]) { // tabs added after the first set-up (Activity) are created the first time they are needed
+    sh = ss.insertSheet(name);
+    sh.getRange(1, 1, 1, HEADERS[name].length).setValues([HEADERS[name]]).setFontWeight('bold');
+    sh.setFrozenRows(1);
+  }
+  return sh;
 }
 
 function hex_(bytes) {

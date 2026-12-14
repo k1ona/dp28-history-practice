@@ -9,7 +9,7 @@ An offline practice app that follows the class timeline, with the same set-up as
   - Paper 3 essays.
   - An IA section: what the IA is and how to do it, a quiz, a self-check and practice feedback.
 - **Marking:** every task has the IB markband. "Mark it myself" gives a checklist, the indicative content, a mark and an expected grade (course scale 86/74/63/51/38/26 %). With online feedback switched on, "Get feedback" gives instant feedback, capped for cost (see `apps_script/SETUP.md`).
-- **Progress:** stored on the device only. Students sign in only for instant feedback, with a student ID (S01…) and a PIN.
+- **Progress and practice log:** answers and marks stay on the device. Students sign in on first open with a student ID (S01…) and a PIN. The app then logs practice events (sections, questions, marks, minutes; never answer text) to the class Apps Script for the teacher dashboard (see `apps_script/SETUP.md`).
 - **Teacher preview:** Online feedback → Teacher PIN opens every section on that device. Only a salted SHA-256 hash of the PIN is in `app/config.json`. All content is in the public site anyway, so the lock decides what students see when; it doesn't keep content secret.
 
 ## Working on it

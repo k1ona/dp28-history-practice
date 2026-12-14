@@ -4,14 +4,19 @@ const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = r
 const ROOT = path.resolve(__dirname, '..');
 const content = n => fs.readFileSync(path.join(ROOT, 'content', n), 'utf8');
 
-function makeEnv() {
+function makeEnv(opts = {}) {
   const props = {}, cache = {}, sheets = {}, api = { calls: [], reply: null };
   const mkSheet = () => { const rows = [[]]; return {
     rows, getRange(r, c, nr = 1, nc = 1) { return {
       setValues(v) { for (let i = 0; i < v.length; i++) { rows[r - 1 + i] = rows[r - 1 + i] || []; for (let j = 0; j < v[i].length; j++) rows[r - 1 + i][c - 1 + j] = v[i][j]; } return this; },
-      setValue(x) { rows[r - 1] = rows[r - 1] || []; rows[r - 1][c - 1] = x; return this; }, setFontWeight() { return this; } }; },
+      setValue(x) { rows[r - 1] = rows[r - 1] || []; rows[r - 1][c - 1] = x; return this; }, setFontWeight() { return this; },
+      getValues() { const out = []; for (let i = 0; i < nr; i++) { const row = rows[r - 1 + i] || []; out.push(Array.from({ length: nc }, (_, j) => row[c - 1 + j] ?? '')); } return out; } }; },
     setFrozenRows() {}, setName(n) { sheets[n] = this; }, getDataRange() { return { getValues: () => rows.map(x => x.slice()) }; },
+    getLastRow() { return rows.length; }, getLastColumn() { return Math.max(...rows.map(r => r.length)); },
+    insertColumnAfter(c) { rows.forEach(r => r.splice(c, 0, '')); },
     appendRow(x) { rows.push(x); } }; };
+  // getRange(...).getValues() for reads of a block
+  const _mk = mkSheet; 
   const ss = { getId: () => 'sheet1', getUrl: () => 'https://sheet', getSheets: () => [sheets._first || (sheets._first = mkSheet())],
     getSheetByName: n => sheets[n], insertSheet: n => (sheets[n] = mkSheet()) };
   const ctx = {
@@ -44,7 +49,9 @@ function makeEnv() {
   ctx.setup();
   // Settings: site URL; Students: two students with PINs, then hash them
   const set = sheets.Settings.rows; set.forEach(r => { if (r[0] === 'feedback.siteUrl') r[1] = 'https://site.test/'; });
-  sheets.Students.rows.push(['s01', 'A.B.', '', true, '1234'], ['S02', 'C.D.', '', 'FALSE', '5678']);
+  if (opts.oldLayout) sheets.Students.rows[0] = ['studentId', 'initials', 'pinHash', 'active', 'newPin (typed here, replaced by a hash)'];
+  if (opts.oldLayout) sheets.Students.rows.push(['s01', 'A.B.', '', true, '1234'], ['S02', 'C.D.', '', 'FALSE', '5678']);
+  else sheets.Students.rows.push(['s01', 'A.B.', 'HL', '', true, '1234'], ['S02', 'C.D.', 'HL', '', 'FALSE', '5678']);
   ctx.hashNewPins();
   props.ANTHROPIC_API_KEY = 'sk-test';
   const post = body => JSON.parse(ctx.doPost({ postData: { contents: JSON.stringify(body) } }).text);
@@ -61,7 +68,7 @@ test('login and token', () => {
   const j = e.post({ action: 'login', studentId: 's01', pin: '1234' });
   assert.ok(j.ok && j.token.startsWith('S01.')); assert.deepEqual(j.left, { today: 3, week: 10 });
   assert.equal(e.post({ action: 'feedback', studentId: 'S01', token: j.token + 'x', payload: {} }).error, 'bad_credentials');
-  assert.ok(!e.sheets.Students.rows[1][4] && e.sheets.Students.rows[1][2].length === 64); // PIN replaced by hash
+  assert.ok(!e.sheets.Students.rows[1][5] && e.sheets.Students.rows[1][3].length === 64); // PIN replaced by hash
 });
 
 test('feedback happy path; no name or PIN sent; answer not stored', () => {
@@ -136,5 +143,33 @@ test('periods use Astana time and Monday weeks', () => {
   const p = e.ctx.periods_(Date.parse('2026-12-13T20:00:00Z')); // Mon 14 Dec 01:00 in Astana
   assert.equal(p.day, '2026-12-14'); assert.equal(p.week, '2026-12-14'); assert.equal(p.month, '2026-12');
   assert.equal(e.ctx.periods_(Date.parse('2026-12-13T18:00:00Z')).week, '2026-12-07'); // Sun 23:00 in Astana
+});
+test('old sheet layout still signs in, and upgradeForDashboard migrates it without new PINs', () => {
+  const e = makeEnv({ oldLayout: true });
+  const t = e.post({ action: 'login', studentId: 'S01', pin: '1234' }).token; assert.ok(t);
+  e.ctx.upgradeForDashboard();
+  assert.deepEqual(e.sheets.Students.rows[0].slice(0, 6).map(x => String(x).split(' ')[0]), ['studentId', 'initials', 'level', 'pinHash', 'active', 'newPin']);
+  assert.equal(e.sheets.Students.rows[1][2], 'HL'); assert.equal(e.sheets.Students.rows[1][3].length, 64);
+  assert.deepEqual(e.sheets.Activity.rows[0], ['received', 'time', 'studentId', 'app', 'type', 'sectionId', 'itemId', 'score', 'minutes', 'words', 'kind', 'draft', 'eid']);
+  assert.ok(e.post({ action: 'login', studentId: 'S01', pin: '1234' }).ok);
+  assert.ok(e.post({ action: 'activity', studentId: 'S01', token: t, app: 'dp28-history', events: [{ eid: 'x1', t: new Date().toISOString(), type: 'open' }] }).ok); // old token still valid
+  e.ctx.upgradeForDashboard(); assert.equal(e.sheets.Students.rows[0].length, 6); // running twice changes nothing
+});
+
+test('activity: token checked, unknown types dropped, text cleaned, numbers clamped, 200 max', () => {
+  const e = makeEnv(); const t = e.post({ action: 'login', studentId: 'S01', pin: '1234' }).token;
+  assert.equal(e.post({ action: 'activity', studentId: 'S01', token: 'bad', events: [] }).error, 'bad_credentials');
+  const evs = [{ eid: 'e1', t: '2026-12-14T07:00:00Z', type: 'written', sectionId: 'w17', itemId: 'w17:0:q1', score: 1.7, words: 120, kind: 'p1q1', draft: 2 },
+    { eid: 'e2', t: 'nonsense', type: 'hack' }, { eid: '=cmd', t: '2099-01-01', type: 'time', sectionId: '-1+1', itemId: '=HYPERLINK("x")', minutes: 9999 }];
+  const r = e.post({ action: 'activity', studentId: 'S01', token: t, app: 'dp28-history', events: evs });
+  assert.equal(r.saved, 2);
+  const rows = e.sheets.Activity.rows.slice(1);
+  assert.equal(rows[0][2], 'S01'); assert.equal(rows[0][3], 'dp28-history'); assert.equal(rows[0][4], 'written'); assert.equal(rows[0][7], 1); assert.equal(rows[0][9], 120); assert.equal(rows[0][11], 2);
+  assert.equal(rows[1][5], "'-11"); assert.equal(rows[1][6], 'HYPERLINK(x)'); assert.equal(rows[1][8], 600); assert.equal(rows[1][12], 'cmd');
+  assert.ok(rows.every(r => r.every(c => !/^[=+\-@]/.test(String(c)))));
+  const many = Array.from({ length: 250 }, (_, i) => ({ eid: 'm' + i, t: new Date().toISOString(), type: 'open' }));
+  assert.equal(e.post({ action: 'activity', studentId: 'S01', token: t, events: many }).saved, 200);
+  e.setSetting('activity.enabled', false); assert.equal(e.post({ action: 'activity', studentId: 'S01', token: t, events: many }).saved, 0);
+  assert.equal(e.api.calls.length, 0); // logging never calls the model
 });
 console.log(`${n} tests passed`);
