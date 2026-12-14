@@ -14,6 +14,8 @@ self.addEventListener("install", (event) => {
       await cache.addAll(files.slice(i, i + 20).map((p) => new Request(p, { cache: "reload" })));
     }
     await cache.put("precache-manifest.json", new Response(JSON.stringify(manifest), { headers: { "Content-Type": "application/json" } }));
+    // Take over at once, so a new build (new sections, new dates, settings) reaches students on their next visit.
+    await self.skipWaiting();
   })());
 });
 
