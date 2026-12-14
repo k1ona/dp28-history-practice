@@ -1,7 +1,7 @@
 {
- "appVersion": "1.0.0",
+ "appVersion": "1.0.1",
  "classLabel": "IB DP History HL, Grade 11 (May 2028)",
- "feedbackEndpoint": "",
+ "feedbackEndpoint": "https://script.google.com/macros/s/AKfycbzBjwGN6UxaI5x7RCdduIxlMXbXxmy35Nw0LlkOdXp1frj5ugjFiT6kHwDLmlk0kOfgiA/exec",
  "teacherPinSalt": "2acf5040a5e641865ae705ae9f9935b7",
  "teacherPinHash": "30c1577ebed58fd325e168f1412cb5e75d39694842bac1a550888fa749b32295"
 }
